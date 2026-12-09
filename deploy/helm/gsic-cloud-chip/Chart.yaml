@@ -1,0 +1,16 @@
+apiVersion: v2
+name: gsic-cloud-chip
+description: GSIC-21 Cloud-Chip OS — Production Kubernetes Helm Chart for Studio, Cloud-Node (Cranelift JIT + wgpu/CUDA), PostgreSQL & S3/R2
+type: application
+version: 2.5.0
+appVersion: "2.5.0"
+keywords:
+  - gsic-21
+  - cloud-chip
+  - riscv64
+  - cranelift-jit
+  - wgpu
+  - quic
+maintainers:
+  - name: Sairam Ginnela & Z.AI
+    url: https://github.com/gsic21/gsic21

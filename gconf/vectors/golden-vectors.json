@@ -1,0 +1,149 @@
+{
+  "suite": "GCONF-3.0",
+  "version": "3.0.0",
+  "license": "Apache-2.0 AND CERN-OHL-S-2.0",
+  "badge": "GSIC-21 Conformant · v3.0 (L1-CORE + L2-ARTIFACTS + L3-RV64X-ELF64 + L4-RTL-VCD + L5-ONNX-NPU + L6-GBP2)",
+  "targets": [
+    "rust-jit",
+    "wasm-core",
+    "webgpu-npu",
+    "python-sdk",
+    "c99-sdk",
+    "systemverilog-rtl"
+  ],
+  "aisc1Vectors": [
+    {
+      "id": "GCONF-AISC1-ADD2",
+      "spec": "AISC-1",
+      "description": "Deterministic 32-bit addition, register file, and cycle/energy accounting",
+      "source": "LDI R1, 1975\nLDI R2, 2021\nADD R3, R1, R2\nHALT 0",
+      "expect": {
+        "state": "halted",
+        "exit": 0,
+        "cycles": 4,
+        "ereg": 4,
+        "r3": 3996,
+        "imageHex": ["011007b7", "012007e5", "10312000", "f0000000"]
+      }
+    },
+    {
+      "id": "GCONF-AISC1-SIGNED-CMP",
+      "spec": "AISC-1",
+      "description": "Signed INT32_MIN overflow branch correctness (N !== V)",
+      "source": "LDI R1, 0\nLDIH R1, -32768\nLDI R2, 1\nCMP R1, R2\nJLT pass\nHALT 1\npass:\nLDI R3, 42\nHALT 0",
+      "expect": {
+        "state": "halted",
+        "exit": 0,
+        "r3": 42
+      }
+    },
+    {
+      "id": "GCONF-AISC1-CRC8-MAXIM",
+      "spec": "AISC-1",
+      "description": "Reflected CRC-8/MAXIM (poly 0x8C) per-bit shift vector",
+      "source": "LDI R1, 0x31\nLDI R2, 0x47\nXINS 0, R3, R1, R2\nHALT 0",
+      "expect": {
+        "state": "halted",
+        "exit": 0,
+        "r3": 37
+      }
+    },
+    {
+      "id": "GCONF-AISC1-UART-PINS",
+      "spec": "AISC-1",
+      "description": "World input pins and UART TX stream determinism",
+      "source": "PINRB R1\nPINWB R1\nLDI R2, 79\nTXP R2\nLDI R2, 75\nTXP R2\nHALT 0",
+      "pinsIn": [[0, true], [2, true]],
+      "expect": {
+        "state": "halted",
+        "exit": 0,
+        "pinsOut": 5,
+        "tx": "OK"
+      }
+    }
+  ],
+  "elf64Vectors": [
+    {
+      "id": "GCONF-ELF64-RV64GCX-LINUX",
+      "spec": "AISC-64",
+      "rfc": "rfcs/0001-aisc64-rv64x.md",
+      "description": "ELF64 (EM_RISCV=243) Linux 6.12 + BusyBox 1.37 boot with Sv39 3-level MMU, CLINT S-mode timer IRQ, VirtIO console, and custom-0 XINS",
+      "elfMagicHex": "7f454c4602010100",
+      "eMachine": 243,
+      "entryPointHex": "0x80200000",
+      "satpMode": "Sv39",
+      "expectConsoleSubstrings": [
+        "Linux version 6.12.0-gsic64",
+        "MMU: Sv39 3-level paging active",
+        "virtio-console0 ready",
+        "GSIC64_PRIMARY_OS_READY"
+      ],
+      "expectXins": {
+        "crc8_64": 116,
+        "tensor_dot64": 204
+      }
+    }
+  ],
+  "vcdRtlVectors": [
+    {
+      "id": "GCONF-RTL-VCD-SYNTH-PROOF",
+      "spec": "GSY-1",
+      "rfc": "rfcs/0002-gsl-v2.md",
+      "description": "IEEE 1800 SystemVerilog core synthesis, sequential radix-2/4 divider, synchronous 1RW SRAM wrapper, and IEEE 1364 VCD cycle trace",
+      "program": "LDI R1, 1975\nLDI R2, 2021\nADD R3, R1, R2\nHALT 0",
+      "requiredRtlTokens": [
+        "div_radix_step8",
+        "gsic_sram_1rw_sync",
+        "wb_cyc_o",
+        "m_axi_awvalid",
+        "SB_PLL40_CORE",
+        "SB_GB"
+      ],
+      "requiredVcdTokens": [
+        "$version",
+        "$timescale 1ns $end",
+        "$var wire 32",
+        "$enddefinitions $end"
+      ],
+      "expectFinalR3": 3996
+    },
+    {
+      "id": "GCONF-RTL-TEJAS2-SYSTOLIC",
+      "spec": "GFAB-2",
+      "rfc": "rfcs/0002-gsl-v2.md",
+      "description": "Parameterized 4x4 INT8 and 8x8 Q16.16 TEJAS-2 systolic array + OpenROAD Sky130 tt_um_gsic21 bundle",
+      "systolicConfigs": [
+        { "dim": 4, "dataType": "INT8", "peCount": 16 },
+        { "dim": 8, "dataType": "Q16.16", "peCount": 64 }
+      ],
+      "openroadDesign": "tt_um_gsic21",
+      "pdk": "sky130A"
+    }
+  ],
+  "onnxNpuVectors": [
+    {
+      "id": "GCONF-ONNX-MANASX-INT8-GEMM",
+      "spec": "GCORTEX-1",
+      "description": "MANAS-X / TEJAS-X WebGPU & ONNX INT8/Q16.16 quantized matrix-multiply and transformer attention equivalence",
+      "opType": "MatMulInteger",
+      "shapeA": [2, 2],
+      "matrixA": [3, 4, 5, 6],
+      "shapeB": [2, 2],
+      "matrixB": [7, 8, 9, 10],
+      "expectC": [57, 64, 89, 100],
+      "requireZeroDivergence": true
+    }
+  ],
+  "gbp2BridgeVectors": [
+    {
+      "id": "GCONF-GBP2-HMAC-WATCHDOG",
+      "spec": "GBP-2",
+      "rfc": "rfcs/0003-gsp2-gbp2-split.md",
+      "description": "GBP-2 binary frame HMAC-SHA256 authentication, replay protection, and 50ms hardware watchdog SafeState cutoff",
+      "watchdogTimeoutMs": 50,
+      "safePinMask": 0,
+      "expectReplayRejected": true,
+      "expectWatchdogTrippedOnTimeout": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[package]
+name = "gsic-engine"
+version = "2.4.0"
+edition = "2021"
+description = "GSIC-21 Iteration 24 ('THE HYPER-FABRIC') — Zero-Unsafe Rust RV64GC-X / AISC-1 Core, Cranelift JIT Backend, WebAssembly Worker Target, wgpu (Vulkan/Metal/DX12/WebGPU) TEJAS-X & MANAS-X Offload, ONNX/GGUF/SafeTensors Importer, and Elastic Multi-Node OMKAR-X Datacenter Fabric."
+license = "Apache-2.0"
+authors = ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "Z.AI"]
+
+[lib]
+name = "gsic_engine"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["cranelift-jit", "wgpu-backend", "omkar-x-quic"]
+cranelift-jit = []
+kvm-passthrough = []
+wgpu-backend = []
+cuda-rocm-ep = []
+omkar-x-quic = []
+wasm-worker = []
+
+[dependencies]
+# Zero-unsafe core buildable on both native server targets (x86_64/aarch64/riscv64)
+# and wasm32-unknown-unknown for browser Web Worker execution.

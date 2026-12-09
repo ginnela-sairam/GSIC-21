@@ -1,0 +1,83 @@
+{
+  "format": "GSIC-SYSTEM-1",
+  "id": "m5-class",
+  "name": "M5-Class Hybrid SoC (projected)",
+  "compatibility": "M5-class topology (clean-room, projected)",
+  "desc": "The next generation of the hybrid archetype, projected forward the way the community expects it: more efficiency cores, a wider accelerator fabric, a denser unified-memory map, and a next-node process label. A demonstration that GSIC profiles describe FUTURE chips as fluently as present ones — when the real one lands, the profile is already running.",
+  "process": "CLOUD-120",
+  "cores": [
+    {
+      "name": "P0",
+      "kind": "P",
+      "ipc": 2,
+      "energyScale": 1
+    },
+    {
+      "name": "P1",
+      "kind": "P",
+      "ipc": 2,
+      "energyScale": 1
+    },
+    {
+      "name": "P2",
+      "kind": "P",
+      "ipc": 2,
+      "energyScale": 1
+    },
+    {
+      "name": "P3",
+      "kind": "P",
+      "ipc": 2,
+      "energyScale": 1
+    },
+    {
+      "name": "E0",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.55
+    },
+    {
+      "name": "E1",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.55
+    },
+    {
+      "name": "E2",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.55
+    },
+    {
+      "name": "E3",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.55
+    },
+    {
+      "name": "E4",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.55
+    },
+    {
+      "name": "E5",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.55
+    }
+  ],
+  "memory": {
+    "words": 4096
+  },
+  "fabric": {
+    "rows": 8,
+    "cols": 8
+  },
+  "sharedBase": 12272,
+  "notes": [
+    "Clean-room educational model: public microarchitecture concepts only — no proprietary RTL, microcode, or ISA encodings.",
+    "A projection, freely stated as one: 4P + 6E, 64-PE fabric, 4096-word unified map.",
+    "GSIC profiles are forward-compatible by design — describe tomorrow's chip today."
+  ]
+}

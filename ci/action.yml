@@ -1,0 +1,70 @@
+# ============================================================================
+#  gsic-verify — a reusable GitHub Action for GSpec contract gates
+#  (composite action — copy ci/ into your repo, or pin this path)
+# ============================================================================
+#  Usage in YOUR workflow:
+#
+#      - name: Gate my chip contracts
+#        uses: gsic-21/gsic21/ci@main        # or ./.ci if you vendored it
+#        with:
+#          contracts: |
+#            contracts/sensor-hub.gspec
+#            contracts/math-kit.gspec
+#          bun-version: latest
+# ============================================================================
+name: "gsic-verify"
+description: "Gate a GSIC-21 chip against its GSpec requirements contract — the requirements are the law, measured on the deterministic golden machine."
+author: "GSIC-21 Community (Sairam Ginnela & Z.AI)"
+
+inputs:
+  contracts:
+    description: "One .gspec contract path (or glob) per line. Also accepts a directory."
+    required: true
+  program-dir:
+    description: "Directory the gate searches for evidence programs (NAME.gasm)."
+    required: false
+    default: "."
+  chip:
+    description: "Default evidence chip id when the contract does not name one (pragati | pragati-gsl | aryabhata | gagan | manas)."
+    required: false
+    default: "pragati"
+  bun-version:
+    description: "bun version for setup-bun."
+    required: false
+    default: "latest"
+
+runs:
+  using: "composite"
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: ${{ inputs.bun-version }}
+
+    - name: Run every GSpec gate
+      shell: bash
+      run: |
+        set -euo pipefail
+        ROOT="${{ github.action_path }}"
+        failed=0
+        while IFS= read -r line; do
+          [ -z "$line" ] && continue
+          for contract in $line; do
+            if [ -d "$contract" ]; then
+              contract="$contract/*.gspec"
+            fi
+            for c in $contract; do
+              echo "===== GATE: $c ====="
+              if ! bun "$ROOT/../scripts/ci-gate.ts" --contract "$c" --program-dir "${{ inputs.program-dir }}" --chip "${{ inputs.chip }}"; then
+                echo "::error::GSpec gate FAILED for $c"
+                failed=1
+              fi
+            done
+          done
+        done <<EOF
+        ${{ inputs.contracts }}
+        EOF
+        exit $failed
+
+branding:
+  icon: "check-circle"
+  color: "green"

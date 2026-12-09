@@ -1,0 +1,40 @@
+{
+  "format": "GSIC-UBR-1",
+  "id": "rv-class",
+  "name": "RV-Class Dual In-Core",
+  "compatibility": "open in-order dual-core class",
+  "desc": "The open in-order archetype: two symmetric in-order cores, no accelerator, a small SRAM — the class every RISC-V-style open core belongs to.",
+  "process": "CLOUD-180",
+  "map": "UBR-1",
+  "blocks": [
+    {
+      "id": "c0",
+      "kind": "core",
+      "label": "C0",
+      "clock": 1,
+      "energyScale": 0.8,
+      "role": "I"
+    },
+    {
+      "id": "c1",
+      "kind": "core",
+      "label": "C1",
+      "clock": 1,
+      "energyScale": 0.8,
+      "role": "I"
+    }
+  ],
+  "links": [],
+  "shared": {
+    "words": 512,
+    "banks": 1
+  },
+  "interconnect": {
+    "latency": 1,
+    "bandwidth": 2
+  },
+  "notes": [
+    "Clean-room educational model of a public design archetype — no proprietary RTL, microcode or ISA encodings.",
+    "Two in-order cores and a mailbox between them — the smallest honest multiprocessor."
+  ]
+}

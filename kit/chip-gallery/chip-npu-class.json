@@ -1,0 +1,55 @@
+{
+  "format": "GSIC-UBR-1",
+  "id": "npu-class",
+  "name": "NPU-Class Neural Engine",
+  "compatibility": "neural-engine archetype",
+  "desc": "The neural archetype: one efficiency core to do the chores and a MANAS tensor engine (16→32→4 with softmax) to do the thinking. Weights are seeded content, not a download.",
+  "process": "CLOUD-180-TENSOR",
+  "map": "UBR-1",
+  "blocks": [
+    {
+      "id": "e0",
+      "kind": "core",
+      "label": "E0",
+      "clock": 1,
+      "energyScale": 0.6,
+      "role": "E"
+    },
+    {
+      "id": "manas",
+      "kind": "tensor",
+      "label": "MANAS 16·32·4",
+      "layers": [
+        {
+          "kind": "dense",
+          "in": 16,
+          "out": 32,
+          "act": "relu"
+        },
+        {
+          "kind": "dense",
+          "in": 32,
+          "out": 4,
+          "act": "none"
+        },
+        {
+          "kind": "softmax"
+        }
+      ],
+      "seed": 7
+    }
+  ],
+  "links": [],
+  "shared": {
+    "words": 1024,
+    "banks": 2
+  },
+  "interconnect": {
+    "latency": 0,
+    "bandwidth": 4
+  },
+  "notes": [
+    "Clean-room educational model of a public design archetype — no proprietary RTL, microcode or ISA encodings.",
+    "The MANAS engine fires through the same NCFG/NIN/NOUT/NFIRE door as the TEJAS fabric."
+  ]
+}

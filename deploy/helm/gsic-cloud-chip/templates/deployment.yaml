@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-cloud-node
+  labels:
+    app.kubernetes.io/name: gsic-cloud-node
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gsic-cloud-node
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gsic-cloud-node
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: {{ .Values.cloudNode.seccompProfile.type }}
+      containers:
+        - name: cloud-node
+          image: "{{ .Values.cloudNode.image.repository }}:{{ if .Values.cloudNode.gpuEnabled }}{{ .Values.cloudNode.gpuImageTag }}{{ else }}{{ .Values.cloudNode.image.tag }}{{ end }}"
+          imagePullPolicy: {{ .Values.cloudNode.image.pullPolicy }}
+          ports:
+            - name: http-ws
+              containerPort: 8080
+              protocol: TCP
+            - name: gsp2-quic
+              containerPort: 4433
+              protocol: UDP
+          env:
+            - name: S3_ENDPOINT
+              value: {{ .Values.persistence.s3Endpoint | quote }}
+            - name: S3_BUCKET
+              value: {{ .Values.persistence.s3Bucket | quote }}
+            - name: HIBERNATE_IDLE_SECS
+              value: {{ .Values.cloudNode.hibernateIdleSecs | quote }}
+          resources:
+            {{- toYaml .Values.cloudNode.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-cloud-node
+spec:
+  selector:
+    app.kubernetes.io/name: gsic-cloud-node
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: http-ws
+      port: 8080
+      targetPort: http-ws
+      protocol: TCP
+    - name: gsp2-quic
+      port: 4433
+      targetPort: gsp2-quic
+      protocol: UDP
+---
+{{- if .Values.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ .Release.Name }}-cloud-node-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ .Release.Name }}-cloud-node
+  minReplicas: {{ .Values.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
+{{- end }}

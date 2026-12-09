@@ -1,0 +1,202 @@
+{
+  "gsa": {
+    "format": "GAF-1",
+    "tool": "GSIC-21 FABRIC 1.0",
+    "authors": [
+      "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
+      "Z.AI"
+    ],
+    "license": "Apache-2.0",
+    "created": "2026-11-01T00:00:00.000Z"
+  },
+  "chip": {
+    "name": "GAGAN-C1",
+    "version": "1.0.0",
+    "vendor": "GSIC Community",
+    "desc": "Cloud-mapped I/O training chip — the founder's GISC-21 CMIO concepts (time sync, framed packets, deadline actuation, telemetry snapshots) as deterministic cloud silicon.",
+    "pinsInCount": 6,
+    "pinsOutCount": 8,
+    "banksIn": [
+      {
+        "name": "sensors",
+        "count": 4
+      },
+      {
+        "name": "ctrl",
+        "count": 2
+      }
+    ],
+    "banksOut": [
+      {
+        "name": "actuators",
+        "count": 6
+      },
+      {
+        "name": "status",
+        "count": 2
+      }
+    ],
+    "memWords": 4096,
+    "regs": [
+      {
+        "name": "cloud_time",
+        "width": 32,
+        "init": 0
+      },
+      {
+        "name": "edge_phase",
+        "width": 32,
+        "init": 0
+      },
+      {
+        "name": "deadline",
+        "width": 32,
+        "init": 0
+      },
+      {
+        "name": "packets",
+        "width": 32,
+        "init": 0
+      },
+      {
+        "name": "crc_ok",
+        "width": 8,
+        "init": 0
+      },
+      {
+        "name": "pkt_seed",
+        "width": 32,
+        "init": 1831565813
+      }
+    ],
+    "xins": [
+      {
+        "name": "SYNC",
+        "slot": 0,
+        "operands": [
+          "rd"
+        ],
+        "cycles": 2,
+        "energy": 2,
+        "doc": "CLD.SYNC — align cloud_time with the machine cycle counter; rd receives the phase delta."
+      },
+      {
+        "name": "PKTIN",
+        "slot": 1,
+        "operands": [
+          "rd",
+          "rs"
+        ],
+        "cycles": 3,
+        "energy": 3,
+        "doc": "CLD.PKT.LD — burst-load a framed sensor packet: mark byte from slot rs, live IN0..IN3 nibble, 4-bit deterministic telemetry."
+      },
+      {
+        "name": "ACTOUT",
+        "slot": 2,
+        "operands": [
+          "rs",
+          "rt"
+        ],
+        "cycles": 2,
+        "energy": 2,
+        "doc": "CLD.ACT.ST — drive the 6-bit actuator bank from pattern rt with deadline rs cycles from now."
+      },
+      {
+        "name": "TELEM",
+        "slot": 3,
+        "operands": [
+          "rd"
+        ],
+        "cycles": 1,
+        "energy": 1,
+        "doc": "CLD.TELEM.SNAP — pack a live snapshot: output pins in bits 16..23, cycle counter in bits 0..15."
+      }
+    ]
+  },
+  "source": "/*\n * GAGAN-C1 — cloud-mapped I/O training chip.\n * \"Gagan\" = the sky. The founder's CMIO concepts as GSL silicon:\n *   X0 SYNC    (CLD.SYNC)      align the cloud clock, report phase delta\n *   X1 PKTIN   (CLD.PKT.LD)    burst-load a framed sensor packet\n *   X2 ACTOUT  (CLD.ACT.ST)    drive actuators with a cycle deadline\n *   X3 TELEM   (CLD.TELEM.SNAP) pack a live telemetry snapshot word\n * Real network transport arrives in Iterations 4-5 (GSP-1 + BRIDGE).\n */\nchip GAGAN-C1 {\n    version \"1.0.0\"\n    vendor  \"GSIC Community\"\n    desc    \"Cloud-mapped I/O training chip — the founder's GISC-21 CMIO concepts (time sync, framed packets, deadline actuation, telemetry snapshots) as deterministic cloud silicon.\"\n\n    core AISC1\n\n    pins {\n        in  sensors[4]     // IN0..IN3   physical sensor bank\n        in  ctrl[2]        // IN4..IN5   operator controls\n        out actuators[6]   // OUT0..OUT5  actuator bank\n        out status[2]      // OUT6..OUT7  status LEDs\n    }\n\n    mem { ram 4096 words }\n\n    regs {\n        cloud_time : u32 = 0;          // cloud-side synchronized clock (cycles)\n        edge_phase : u32 = 0;          // measured edge<->cloud phase delta\n        deadline   : u32 = 0;          // actuation deadline of the last ACTOUT\n        packets    : u32 = 0;          // packets exchanged\n        crc_ok     : u8  = 0;          // last packet integrity verdict\n        pkt_seed   : u32 = 0x6D2B79F5; // deterministic telemetry source\n    }\n\n    xins {\n        SYNC rd cycles 2 energy 2\n            \"CLD.SYNC — align cloud_time with the machine cycle counter; rd receives the phase delta.\"\n        {\n            let now = cycle;\n            edge_phase = now - cloud_time;\n            cloud_time = now;\n            rd = edge_phase;\n        }\n\n        PKTIN rd, rs cycles 3 energy 3\n            \"CLD.PKT.LD — burst-load a framed sensor packet: mark byte from slot rs, live IN0..IN3 nibble, 4-bit deterministic telemetry.\"\n        {\n            pkt_seed = pkt_seed * 1664525 + 1013904223;\n            let live = pin_in[0] | (pin_in[1] << 1) | (pin_in[2] << 2) | (pin_in[3] << 3);\n            let noise = (pkt_seed >>> 24) & 0x0F;\n            let mark = 0xA0 | (rs & 0x0F);\n            rd = (mark << 8) | (live << 4) | noise;\n            crc_ok = 1;\n            packets = packets + 1;\n        }\n\n        ACTOUT rs, rt cycles 2 energy 2\n            \"CLD.ACT.ST — drive the 6-bit actuator bank from pattern rt with deadline rs cycles from now.\"\n        {\n            deadline = cycle + rs;\n            let i = 0;\n            while (i < 6) {\n                pin_out[i] = (rt >>> i) & 1;\n                i = i + 1;\n            }\n            packets = packets + 1;\n        }\n\n        TELEM rd cycles 1 energy 1\n            \"CLD.TELEM.SNAP — pack a live snapshot: output pins in bits 16..23, cycle counter in bits 0..15.\"\n        {\n            let pins = 0;\n            let i = 0;\n            while (i < 8) {\n                pins = pins | (pin_out[i] << i);\n                i = i + 1;\n            }\n            rd = (pins << 16) | (cycle & 0xFFFF);\n        }\n    }\n\n    // self-certification — the founder's CMIO ops, proven on every import\n    vectors {\n        SYNC   (0, 0)   => 0;\n        PKTIN  (5, 0)   => 42243;\n        PKTIN  (0, 0)   => 40963;\n        TELEM  (0, 0)   => 0;\n        ACTOUT (100, 42) => 0;\n    }\n}",
+  "vectors": [
+    {
+      "ext": "SYNC",
+      "slot": 0,
+      "rs": 0,
+      "rt": 0,
+      "expect": 0,
+      "expectFault": false,
+      "line": 84
+    },
+    {
+      "ext": "PKTIN",
+      "slot": 1,
+      "rs": 5,
+      "rt": 0,
+      "expect": 42243,
+      "expectFault": false,
+      "line": 85
+    },
+    {
+      "ext": "PKTIN",
+      "slot": 1,
+      "rs": 0,
+      "rt": 0,
+      "expect": 40963,
+      "expectFault": false,
+      "line": 86
+    },
+    {
+      "ext": "TELEM",
+      "slot": 3,
+      "rs": 0,
+      "rt": 0,
+      "expect": 0,
+      "expectFault": false,
+      "line": 87
+    },
+    {
+      "ext": "ACTOUT",
+      "slot": 2,
+      "rs": 100,
+      "rt": 42,
+      "expect": 0,
+      "expectFault": false,
+      "line": 88
+    }
+  ],
+  "resources": {
+    "process": "CLOUD-180",
+    "areaMM2": 2.882,
+    "coreMM2": 1.2,
+    "sramMM2": 1,
+    "padsMM2": 0.112,
+    "xinsMM2": 0.48,
+    "regsMM2": 0.09,
+    "pinsIn": 6,
+    "pinsOut": 8,
+    "pinCount": 14,
+    "memWords": 4096,
+    "memKiB": 16,
+    "extensions": 4,
+    "regs": 6,
+    "avgLatency": 2,
+    "avgOpEnergy": 2,
+    "energyClass": "A++",
+    "complexity": 51,
+    "gslLines": 90
+  },
+  "lint": [
+    {
+      "severity": "info",
+      "code": "F009",
+      "message": "90 lines of GSL · 4 extensions · 6 chip registers · 5 vectors."
+    }
+  ],
+  "lineage": {
+    "parent": null,
+    "note": "Fork lineage — the artifact this chip was edited from. Recorded outside the content hash."
+  },
+  "integrity": {
+    "algorithm": "gsic-sha256-v1",
+    "payloadHash": "33e8d994a7beb05ec5508aa2ac773ff63051b0bf2fcc0ae1661fe2963fcb414d",
+    "artifactId": "GAGAN-C1@33e8d994"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "GScript",
+  "scopeName": "source.gscript",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#builtins" },
+    { "include": "#operators" },
+    { "include": "#names" }
+  ],
+  "repository": {
+    "comments": {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.gscript"
+    },
+    "strings": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.gscript",
+      "patterns": [
+        { "match": "\\\\[ntr\\\\\"'0]", "name": "constant.character.escape.gscript" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][0-9a-fA-F]+\\b",
+          "name": "constant.numeric.hex.gscript"
+        },
+        {
+          "match": "\\b0[bB][01]+\\b",
+          "name": "constant.numeric.binary.gscript"
+        },
+        {
+          "match": "\\b[0-9]+\\b",
+          "name": "constant.numeric.decimal.gscript"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(def|if|elif|else|while|for|in|return|break|continue|pass|and|or|not|True|False|array)\\b",
+          "name": "keyword.control.gscript"
+        },
+        {
+          "match": "\\b(range)\\b",
+          "name": "keyword.other.gscript"
+        }
+      ]
+    },
+    "builtins": {
+      "match": "\\b(print|put|pin_read|pin_write|pins_read|pins_write|uart_send|uart_recv|cycle|energy|sleep|halt|abs|min|max)\\b",
+      "name": "support.function.builtin.gscript"
+    },
+    "operators": {
+      "match": "==|!=|<=|>=|//|\\*\\*|<<|>>|\\+=|-=|\\*=|//=|%=|\\*\\*=|&=|\\|=|\\^=|<<=|>>=",
+      "name": "keyword.operator.gscript"
+    },
+    "names": {
+      "patterns": [
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()",
+          "name": "entity.name.function.gscript"
+        },
+        {
+          "match": "\\b[A-Za-z][A-Za-z0-9_]*\\b",
+          "name": "variable.other.gscript"
+        }
+      ]
+    }
+  }
+}

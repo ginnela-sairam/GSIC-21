@@ -1,0 +1,17 @@
+{
+  "name": "GSIC-21 Cloud-Chip Device Shell",
+  "short_name": "GSIC Device",
+  "description": "Zero-install QR-paired Primary Cloud-OS & Secondary MANAS-X AI Coprocessor Shell over WebRTC / WebTransport (QUIC) & GBP-2",
+  "start_url": "/device",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#10b981",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

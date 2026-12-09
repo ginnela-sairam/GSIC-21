@@ -1,0 +1,30 @@
+{
+  "name": "gsic21",
+  "version": "2.7.0",
+  "description": "GSIC-21 CLI (npx gsic21): init, run, deploy, attach-device, twin-proof, assemble, boot64, fork",
+  "type": "module",
+  "bin": {
+    "gsic21": "./bin/gsic21.ts"
+  },
+  "files": [
+    "bin"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gsic-21/gsic-21"
+  },
+  "homepage": "https://github.com/gsic-21/gsic-21",
+  "keywords": [
+    "gsic21",
+    "cli",
+    "silicon",
+    "cloud-chip",
+    "fpga",
+    "sky130",
+    "systemverilog"
+  ],
+  "dependencies": {
+    "@gsic21/core": "workspace:*"
+  }
+}

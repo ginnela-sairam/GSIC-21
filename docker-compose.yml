@@ -1,0 +1,94 @@
+# ==============================================================================
+#  GSIC-21 · Production Docker Compose Stack (`docker compose up`)
+#  Boots:
+#    1. studio     — Next.js Global Studio & Shareable Chip Router (:3000)
+#    2. cloud-node — Rust + Axum + Cranelift JIT + wgpu GSP-2 Daemon (:8080, :4433/udp)
+#    3. postgres   — PostgreSQL 16 for users, tenants, chip instances, journals (:5432)
+#    4. minio      — S3/R2-compatible Object Storage for .gsa, rootfs & GGUF/ONNX (:9000)
+# ==============================================================================
+name: gsic21-cloud-chip-os
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gsic21}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gsic21_cloud_os_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-gsic21_cloud}
+    ports:
+      - "5432:5432"
+    volumes:
+      - gsic_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gsic21} -d ${POSTGRES_DB:-gsic21_cloud}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-gsic21_minio}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-gsic21_minio_secret_key}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - gsic_minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  cloud-node:
+    build:
+      context: .
+      dockerfile: services/cloud-node/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-gsic21}:${POSTGRES_PASSWORD:-gsic21_cloud_os_dev}@postgres:5432/${POSTGRES_DB:-gsic21_cloud}
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: gsic-cloud-artifacts
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-gsic21_minio}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-gsic21_minio_secret_key}
+      HIBERNATE_IDLE_SECS: "300"
+    ports:
+      - "8080:8080"
+      - "4433:4433/udp"
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - gsic_cloud_snapshots:/app/db
+
+  studio:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    restart: unless-stopped
+    depends_on:
+      - cloud-node
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-gsic21}:${POSTGRES_PASSWORD:-gsic21_cloud_os_dev}@postgres:5432/${POSTGRES_DB:-gsic21_cloud}
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: gsic-cloud-artifacts
+      NEXT_PUBLIC_CLOUD_NODE_URL: http://localhost:8080
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+    command: ["sh", "-c", "npm run build && npm run start"]
+
+volumes:
+  gsic_postgres_data:
+  gsic_minio_data:
+  gsic_cloud_snapshots:

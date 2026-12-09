@@ -1,0 +1,168 @@
+{
+  "gsa": {
+    "format": "GAF-1",
+    "tool": "GSIC-21 FABRIC 1.0",
+    "authors": [
+      "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
+      "Z.AI"
+    ],
+    "license": "Apache-2.0",
+    "created": "2026-11-01T00:00:00.000Z"
+  },
+  "chip": {
+    "name": "PRAGATI-GSL",
+    "version": "1.0.0",
+    "vendor": "GSIC Community",
+    "desc": "The reference chip, re-expressed in GSL itself — same three extensions (CRC8, SENS, PACK), same bit-exact behavior. Proof that GSL can describe its own reference silicon.",
+    "pinsInCount": 32,
+    "pinsOutCount": 32,
+    "banksIn": [
+      {
+        "name": "world",
+        "count": 32
+      }
+    ],
+    "banksOut": [
+      {
+        "name": "world",
+        "count": 32
+      }
+    ],
+    "memWords": 16384,
+    "regs": [
+      {
+        "name": "sens_seed",
+        "width": 32,
+        "init": 784929191
+      }
+    ],
+    "xins": [
+      {
+        "name": "CRC8",
+        "slot": 0,
+        "operands": [
+          "rd",
+          "rs",
+          "rt"
+        ],
+        "cycles": 1,
+        "energy": 2,
+        "doc": "One-cycle CRC-8 (reflected, poly 0x8C): fold byte rt into running CRC rs."
+      },
+      {
+        "name": "SENS",
+        "slot": 1,
+        "operands": [
+          "rd",
+          "rs",
+          "rt"
+        ],
+        "cycles": 2,
+        "energy": 3,
+        "doc": "Deterministic synthetic sensor sample (LCG). rt selects the range; rt = 0 gives 0..1023."
+      },
+      {
+        "name": "PACK",
+        "slot": 2,
+        "operands": [
+          "rd",
+          "rs",
+          "rt"
+        ],
+        "cycles": 1,
+        "energy": 1,
+        "doc": "Pack two 16-bit halves into one 32-bit word."
+      }
+    ]
+  },
+  "source": "/*\n * PRAGATI-GSL — the PRAGATI-G1 reference chip, written in GSL.\n * Bit-exact twin of the Iteration-1 TypeScript definition.\n */\nchip PRAGATI-GSL {\n    version \"1.0.0\"\n    vendor  \"GSIC Community\"\n    desc    \"The reference chip, re-expressed in GSL itself — same three extensions (CRC8, SENS, PACK), same bit-exact behavior. Proof that GSL can describe its own reference silicon.\"\n\n    core AISC1\n\n    pins {\n        in  world[32]     // IN0..IN31  — the world speaks\n        out world[32]     // OUT0..OUT31 — the chip answers\n    }\n\n    mem { ram 16384 words }\n\n    regs {\n        sens_seed : u32 = 0x2EC911A7;   // deterministic sensor LCG state\n    }\n\n    xins {\n        CRC8 rd, rs, rt cycles 1 energy 2\n            \"One-cycle CRC-8 (reflected, poly 0x8C): fold byte rt into running CRC rs.\"\n        {\n            let c = rs & 0xFF;\n            let b = rt & 0xFF;\n            let i = 0;\n            while (i < 8) {\n                let mix = (c ^ b) & 1;\n                c = c >>> 1;\n                if (mix != 0) { c = c ^ 0x8C; }\n                b = b >>> 1;\n                i = i + 1;\n            }\n            rd = c & 0xFF;\n        }\n\n        SENS rd, rs, rt cycles 2 energy 3\n            \"Deterministic synthetic sensor sample (LCG). rt selects the range; rt = 0 gives 0..1023.\"\n        {\n            sens_seed = sens_seed * 1664525 + 1013904223;\n            let raw = sens_seed >>> 16;\n            let span = rt == 0 ? 1024 : rt;\n            rd = raw % span;\n        }\n\n        PACK rd, rs, rt cycles 1 energy 1\n            \"Pack two 16-bit halves into one 32-bit word.\"\n        {\n            rd = ((rs & 0xFFFF) << 16) | (rt & 0xFFFF);\n        }\n    }\n\n    // self-certification — the proof this chip carries with it forever\n    vectors {\n        CRC8 (0x31, 0x47)  => 37;\n        CRC8 (0, 0)        => 0;\n        SENS (0, 100)      => 36;\n        SENS (0, 0)        => 764;\n        PACK (4660, 22136) => 305419896;\n    }\n}",
+  "vectors": [
+    {
+      "ext": "CRC8",
+      "slot": 0,
+      "rs": 49,
+      "rt": 71,
+      "expect": 37,
+      "expectFault": false,
+      "line": 58
+    },
+    {
+      "ext": "CRC8",
+      "slot": 0,
+      "rs": 0,
+      "rt": 0,
+      "expect": 0,
+      "expectFault": false,
+      "line": 59
+    },
+    {
+      "ext": "SENS",
+      "slot": 1,
+      "rs": 0,
+      "rt": 100,
+      "expect": 36,
+      "expectFault": false,
+      "line": 60
+    },
+    {
+      "ext": "SENS",
+      "slot": 1,
+      "rs": 0,
+      "rt": 0,
+      "expect": 764,
+      "expectFault": false,
+      "line": 61
+    },
+    {
+      "ext": "PACK",
+      "slot": 2,
+      "rs": 4660,
+      "rt": 22136,
+      "expect": 305419896,
+      "expectFault": false,
+      "line": 62
+    }
+  ],
+  "resources": {
+    "process": "CLOUD-180",
+    "areaMM2": 6.087,
+    "coreMM2": 1.2,
+    "sramMM2": 4,
+    "padsMM2": 0.512,
+    "xinsMM2": 0.36,
+    "regsMM2": 0.015,
+    "pinsIn": 32,
+    "pinsOut": 32,
+    "pinCount": 64,
+    "memWords": 16384,
+    "memKiB": 64,
+    "extensions": 3,
+    "regs": 1,
+    "avgLatency": 1.33,
+    "avgOpEnergy": 2,
+    "energyClass": "A++",
+    "complexity": 57,
+    "gslLines": 64
+  },
+  "lint": [
+    {
+      "severity": "info",
+      "code": "F004",
+      "message": "Largest cloud die (16384 words / 64 KiB) selected."
+    },
+    {
+      "severity": "info",
+      "code": "F009",
+      "message": "64 lines of GSL · 3 extensions · 1 chip registers · 5 vectors."
+    }
+  ],
+  "lineage": {
+    "parent": null,
+    "note": "Fork lineage — the artifact this chip was edited from. Recorded outside the content hash."
+  },
+  "integrity": {
+    "algorithm": "gsic-sha256-v1",
+    "payloadHash": "b2fcc9c581056eadafbacf7c7781b012087eba82ac3802d052ffe16d98221256",
+    "artifactId": "PRAGATI-GSL@b2fcc9c5"
+  }
+}

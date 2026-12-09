@@ -1,0 +1,100 @@
+{
+  "name": "gsic21-vscode",
+  "displayName": "GSIC-21 Silicon & Cloud-Chip Studio (LSP: .gsl, .gasm, .gscript, gsic.manifest.yaml)",
+  "description": "Language Server Protocol (LSP) for GSIC-21: real-time diagnostics, hover docs (cycle/energy/opcode), go-to-definition, and one-click Run / Deploy / Twin-Proof commands for .gsl, .gasm, .gscript, and gsic.manifest.yaml.",
+  "version": "2.7.0",
+  "publisher": "gsic-21",
+  "license": "Apache-2.0",
+  "main": "./src/extension.ts",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onLanguage:gscript",
+    "onLanguage:gasm",
+    "onLanguage:gsl",
+    "workspaceContains:gsic.manifest.yaml",
+    "onCommand:gsic21.run",
+    "onCommand:gsic21.deploy",
+    "onCommand:gsic21.twinProof"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "gscript",
+        "aliases": ["GScript", "gscript"],
+        "extensions": [".gscript"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "gasm",
+        "aliases": ["GASM (GSIC Assembly)", "gasm"],
+        "extensions": [".gasm"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "gsl",
+        "aliases": ["GSL (GSIC Silicon Language)", "gsl"],
+        "extensions": [".gsl"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "gsic-manifest",
+        "aliases": ["GSIC Manifest", "gsic.manifest.yaml"],
+        "filenames": ["gsic.manifest.yaml"]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "gscript",
+        "scopeName": "source.gscript",
+        "path": "./syntaxes/gscript.tmLanguage.json"
+      },
+      {
+        "language": "gasm",
+        "scopeName": "source.gasm",
+        "path": "./syntaxes/gscript.tmLanguage.json"
+      },
+      {
+        "language": "gsl",
+        "scopeName": "source.gsl",
+        "path": "./syntaxes/gscript.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "gsic21.run",
+        "title": "GSIC-21: Run Program on Deterministic Silicon Core",
+        "category": "GSIC-21"
+      },
+      {
+        "command": "gsic21.deploy",
+        "title": "GSIC-21: Deploy Cloud-Chip & Emit Sky130 OpenROAD Bundle",
+        "category": "GSIC-21"
+      },
+      {
+        "command": "gsic21.twinProof",
+        "title": "GSIC-21: Verify Cross-Language & RTL Twin-Proof",
+        "category": "GSIC-21"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gsic-21/gsic-21"
+  },
+  "keywords": [
+    "gsic-21",
+    "gscript",
+    "gasm",
+    "gsl",
+    "lsp",
+    "systemverilog",
+    "silicon"
+  ]
+}

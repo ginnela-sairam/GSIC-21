@@ -1,0 +1,37 @@
+[package]
+name = "gsic-cloud-node"
+version = "2.5.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "GSIC-21 Production Cloud-Chip Runtime Daemon — Axum + Cranelift JIT + wgpu/CUDA + Postgres/SQLite-WAL + S3/R2 + GSP-2 Binary WS/QUIC"
+authors = ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "Z.AI"]
+
+[[bin]]
+name = "gsic-cloud-node"
+path = "src/main.rs"
+
+[dependencies]
+gsic-engine = { path = "../../crates/gsic-engine" }
+axum = { version = "0.7", features = ["ws", "macros", "multipart"] }
+tokio = { version = "1.40", features = ["full"] }
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "sqlite", "uuid", "chrono"] }
+aws-sdk-s3 = "1.48"
+quinn = "0.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.10", features = ["v4", "serde"] }
+jsonwebtoken = "9.3"
+sha2 = "0.10"
+lz4_flex = "0.11"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+[features]
+default = ["cranelift-jit", "wgpu-offload", "sqlite-wal", "postgres", "s3-r2"]
+cranelift-jit = []
+wgpu-offload = []
+cuda-tensor-core = []
+sqlite-wal = []
+postgres = []
+s3-r2 = []
+seccomp-cgroups = []

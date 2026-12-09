@@ -1,0 +1,60 @@
+; ============================================================
+;  GSIC-21 · AISC EXTENSION DEMO — beyond CISC and RISC
+;  The base ISA is frozen. The chip's instruction set GROWS
+;  through XINS. PRAGATI-G1 binds:
+;     X0 CRC8  — hardware checksum in one instruction
+;     X1 SENS  — synthetic environmental sensor
+;     X2 PACK  — pack two 16-bit halves into one word
+; ============================================================
+.org 0
+  ; 1) SENS — a synthetic sensor reading in 0..99
+  LDI  R2, 100
+  XINS 1, R1, R0, R2    ; R1 <- sensor(0..99)
+  CALL print_dec
+  LDI  R7, ' '
+  TXP  R7
+
+  ; 2) CRC8 — checksum the message "GSIC" in four instructions
+  LDI  R8, 0            ; crc = 0
+  LDI  R2, 'G'
+  XINS 0, R8, R8, R2    ; crc = crc8(crc, 'G')
+  LDI  R2, 'S'
+  XINS 0, R8, R8, R2
+  LDI  R2, 'I'
+  XINS 0, R8, R8, R2
+  LDI  R2, 'C'
+  XINS 0, R8, R8, R2
+  MOV  R1, R8
+  CALL print_dec        ; the checksum
+  LDI  R7, ' '
+  TXP  R7
+
+  ; 3) PACK — 0x1234 and 0x5678 become 0x12345678
+  LDI  R2, 0x1234
+  LDI  R3, 0x5678
+  XINS 2, R1, R2, R3
+  LDI  R4, 0x400
+  ST   [R4, 0], R1      ; see it in the Memory viewer at 0x400
+  HALT 0
+
+; ---- print_dec : writes R1 (unsigned) to the UART console ----
+; clobbers R2, R3, R5
+print_dec:
+  LDI  R5, 10           ; divisor
+  LDI  R2, 0            ; digit count
+pd_loop:
+  MOD  R3, R1, R5       ; next digit
+  PSH  R3
+  ADDI R2, R2, 1
+  DIV  R1, R1, R5
+  JNZ  pd_loop
+pd_out:
+  CMPI R2, 0            ; more digits on the stack?
+  JZ   pd_done
+  POP  R3
+  ADDI R3, R3, 48       ; '0'
+  TXP  R3
+  DEC  R2
+  JMP  pd_out
+pd_done:
+  RET

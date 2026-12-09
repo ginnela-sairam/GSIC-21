@@ -1,0 +1,28 @@
+# ============================================================
+#  ADD2 ACCEPTANCE — the first contract every team writes.
+#  Evidence: the shipped "add2" program on PRAGATI-G1.
+#  Bounds frozen from a real gate run: 130 cycles, 162 nJ.
+# ============================================================
+gspec ADD2-ACCEPTANCE/1.0
+by "GSIC Community"
+program "add2"
+chip pragati
+
+require GEOMETRY "the die must face the world"
+    pins in >= 32
+    pins out == 32
+    mem == 16384 words
+end
+
+require CORRECTNESS "the sum is computed, stored and spoken"
+    exit == 0
+    state == halted
+    uart emits "3996"
+    reg R1 == 0
+end
+
+require BUDGET "the work is fast and cool"
+    cycles <= 200
+    energy <= 200 nJ
+end
+

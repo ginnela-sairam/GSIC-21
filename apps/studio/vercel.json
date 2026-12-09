@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "framework": "nextjs",
+  "regions": ["iad1", "sfo1", "sin1", "fra1"],
+  "buildCommand": "npm --prefix ../.. run build",
+  "outputDirectory": "../../.next",
+  "headers": [
+    {
+      "source": "/api/gsp/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, PUT, DELETE, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Authorization, X-GSIC-API-Key, X-GSIC-Tenant, Content-Type" },
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    }
+  ]
+}

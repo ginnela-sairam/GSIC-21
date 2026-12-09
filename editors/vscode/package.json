@@ -1,0 +1,42 @@
+{
+  "name": "gsic21-vscode-root",
+  "displayName": "GSIC-21 Silicon & Cloud-Chip Studio (LSP)",
+  "version": "2.7.0",
+  "publisher": "gsic-21",
+  "license": "Apache-2.0",
+  "main": "./gscript/src/extension.ts",
+  "contributes": {
+    "languages": [
+      {
+        "id": "gscript",
+        "extensions": [".gscript"]
+      },
+      {
+        "id": "gasm",
+        "extensions": [".gasm"]
+      },
+      {
+        "id": "gsl",
+        "extensions": [".gsl"]
+      },
+      {
+        "id": "gsic-manifest",
+        "filenames": ["gsic.manifest.yaml"]
+      }
+    ],
+    "commands": [
+      {
+        "command": "gsic21.run",
+        "title": "GSIC-21: Run Program on Deterministic Silicon Core"
+      },
+      {
+        "command": "gsic21.deploy",
+        "title": "GSIC-21: Deploy Cloud-Chip & Emit Sky130 OpenROAD Bundle"
+      },
+      {
+        "command": "gsic21.twinProof",
+        "title": "GSIC-21: Verify Cross-Language & RTL Twin-Proof"
+      }
+    ]
+  }
+}

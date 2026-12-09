@@ -1,0 +1,41 @@
+# syntax=docker/dockerfile:1.7
+# ==============================================================================
+#  GSIC-21 · GPU-Accelerated Cloud-Chip Runtime Daemon (CUDA 12.4 + Vulkan/wgpu)
+#  Target: RunPod · AWS EC2 G5/G6 · GCP L4/A100 · Kubernetes NVIDIA GPU Operator
+# ==============================================================================
+FROM nvidia/cuda:12.4.1-devel-ubuntu22.04 AS builder
+WORKDIR /workspace
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl build-essential pkg-config libssl-dev libvulkan-dev ca-certificates && \
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.83.0 && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV PATH="/root/.cargo/bin:${PATH}"
+COPY crates/gsic-engine ./crates/gsic-engine
+COPY services/cloud-node ./services/cloud-node
+
+WORKDIR /workspace/services/cloud-node
+RUN cargo build --release --features "cranelift-jit,wgpu-offload,cuda-tensor-core,postgres,s3-r2"
+
+FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04 AS runtime
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates libvulkan1 mesa-vulkan-drivers libseccomp2 curl && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd -m -u 10001 gsic
+
+WORKDIR /app
+COPY --from=builder /workspace/services/cloud-node/target/release/gsic-cloud-node /usr/local/bin/gsic-cloud-node
+RUN mkdir -p /app/db /app/s3-store && chown -R gsic:gsic /app
+
+USER gsic
+EXPOSE 8080 4433/udp
+ENV NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics \
+    WGPU_BACKEND=vulkan,gl \
+    GSIC_MANAS_X_PROVIDER=cuda-tensor-core
+
+HEALTHCHECK --interval=10s --timeout=3s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8080/healthz || exit 1
+
+ENTRYPOINT ["/usr/local/bin/gsic-cloud-node"]

@@ -1,0 +1,12 @@
+{
+  "name": "@gsic21/device-shell",
+  "version": "26.0.0",
+  "private": true,
+  "description": "GSIC-21 Zero-Install QR-Paired Phone & Thin-Client Cloud-Chip Shell PWA (Primary Cloud-OS + Secondary MANAS-X Coprocessor over WebRTC/QUIC & GBP-2)",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build"
+  },
+  "license": "Apache-2.0"
+}

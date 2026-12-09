@@ -1,0 +1,77 @@
+# GSIC-21 v1.0 OMKAR — the Universal Twin Report (OMKAR-1 v1.0)
+# ANY CHIP IS A GRAPH. ANY GRAPH IS A FILE. ANY FILE RUNS.
+
+## The class gallery (8 public archetypes)
+  m3-class    8 core(s) · engines: TEJAS 6×8 · chipHash 295f5bccfbe7ace3bac0df7dc2423da574e40c710827308e87f173fd48cc810f
+  m5-class    10 core(s) · engines: TEJAS 8×8 · chipHash da8734891c3750a9a1069ee49609669fe79240383ff10ceeaf9c956fc483471d
+  gsic-one    1 core(s) · engines: TEJAS 4×8 · chipHash 0dcc767f257ef5c7a6af32939fb216df2d4fa53c7067594779b98d9045f259f4
+  mcu-class   1 core(s) · engines: none · chipHash 25acf4e001bb1747725dc3d20bf1d8e557f952ba336a7211fcea4b1d35773213
+  rv-class    2 core(s) · engines: none · chipHash 906b917b382d7bac5b38f10c04fe50b9016a3fbe44b15b87af42ddb2edf44e86
+  gpu-class   32 core(s) · engines: none · chipHash d03be77741bc4183c0fc426795d6cf58bb793a2a158152894ffed5a7f04fb513
+  npu-class   1 core(s) · engines: MANAS 16·32·4 · chipHash 02022073cc17fea6510358919a6e19a4301a4a608880bf4ea20d38b596516658
+  dsp-class   1 core(s) · engines: FIR 8-tap · chipHash 205f813d2a440e7f103ef8f18020ec773dff2dc9c59b7e63dda6d8a13ed77bd2
+
+## THE UNIVERSAL TWIN — one program, every chip class, same answer
+
+### PAR-SUM · the parallel twin (requires: core)
+  supported 8/8 · same 8 · answerHash afa517617fdc61cd
+  m3-class    SAME       ticks    2175 · energy    47074.1 nJ · idle    1435.5 nJ · P=19210 on 8 core(s)
+  m5-class    SAME       ticks    1764 · energy   42766.38 nJ · idle   1314.18 nJ · P=19210 on 10 core(s)
+  gsic-one    SAME       ticks    8448 · energy   56175.76 nJ · idle   3125.76 nJ · P=19210 on 1 core(s)
+  mcu-class   SAME       ticks   16895 · energy    32505.8 nJ · idle     675.8 nJ · P=19210 on 1 core(s)
+  rv-class    SAME       ticks    8504 · energy   43256.16 nJ · idle    765.36 nJ · P=19210 on 2 core(s)
+  gpu-class   SAME       ticks     895 · energy   14265.35 nJ · idle     501.2 nJ · P=19210 on 32 core(s)
+  npu-class   SAME       ticks   16895 · energy   37743.25 nJ · idle   5913.25 nJ · P=19210 on 1 core(s)
+  dsp-class   SAME       ticks   16895 · energy    37574.3 nJ · idle    5744.3 nJ · P=19210 on 1 core(s)
+
+### SIEVE · the single-core twin (requires: core)
+  supported 8/8 · same 8 · answerHash 109e0d54f61a3f14
+  m3-class    SAME       ticks    1987 · energy    6066.82 nJ · idle   1311.42 nJ · N=46 on 8 core(s)
+  m5-class    SAME       ticks    1987 · energy    6236.62 nJ · idle   1480.32 nJ · N=46 on 10 core(s)
+  gsic-one    SAME       ticks    1987 · energy    5485.19 nJ · idle    735.19 nJ · N=46 on 1 core(s)
+  mcu-class   SAME       ticks    3973 · energy    3008.92 nJ · idle    158.92 nJ · N=46 on 1 core(s)
+  rv-class    SAME       ticks    3973 · energy    4158.37 nJ · idle    357.57 nJ · N=46 on 2 core(s)
+  gpu-class   SAME       ticks    3973 · energy    3420.13 nJ · idle   2224.88 nJ · N=46 on 32 core(s)
+  npu-class   SAME       ticks    3973 · energy    4240.55 nJ · idle   1390.55 nJ · N=46 on 1 core(s)
+  dsp-class   SAME       ticks    3973 · energy    4200.82 nJ · idle   1350.82 nJ · N=46 on 1 core(s)
+
+### FABRIC MATMUL · the TEJAS door (requires: fabric)
+  supported 3/8 · same 3 · answerHash 2900e1795505ac31
+  m3-class    SAME       ticks     749 · energy    4477.14 nJ · idle    494.34 nJ · C=2 on 8 core(s)
+  m5-class    SAME       ticks     747 · energy    4540.22 nJ · idle    556.52 nJ · C=2 on 10 core(s)
+  gsic-one    SAME       ticks     749 · energy    4254.53 nJ · idle    277.13 nJ · C=2 on 1 core(s)
+  mcu-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no fabric block on this chip
+  rv-class    N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no fabric block on this chip
+  gpu-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no fabric block on this chip
+  npu-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no fabric block on this chip
+  dsp-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no fabric block on this chip
+
+### TENSOR FORWARD · the MANAS door (requires: tensor)
+  supported 1/8 · same 1 · answerHash 0eae7a1e597b7810
+  m3-class    N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no tensor block on this chip
+  m5-class    N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no tensor block on this chip
+  gsic-one    N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no tensor block on this chip
+  mcu-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no tensor block on this chip
+  rv-class    N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no tensor block on this chip
+  gpu-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no tensor block on this chip
+  npu-class   SAME       ticks     556 · energy     1274.4 nJ · idle     194.6 nJ · A=0 on 1 core(s)
+  dsp-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no tensor block on this chip
+
+### DSP FIR · the custom door (requires: custom)
+  supported 1/8 · same 1 · answerHash a1625ce028071b8a
+  m3-class    N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no custom block on this chip
+  m5-class    N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no custom block on this chip
+  gsic-one    N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no custom block on this chip
+  mcu-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no custom block on this chip
+  rv-class    N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no custom block on this chip
+  gpu-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no custom block on this chip
+  npu-class   N/A        ticks       0 · energy          0 nJ · idle         0 nJ · no custom block on this chip
+  dsp-class   SAME       ticks    1087 · energy    2345.58 nJ · idle    369.58 nJ · D=-64 on 1 core(s)
+
+## THE LEGACY TWIN — OMKAR ≡ COMPOSITE, bit for bit
+  m3-class    HETERO MATMUL    ticks 1085 · energy 4947.8 nJ · checksum 2 · IDENTICAL
+  m5-class    HETERO MATMUL    ticks 1085 · energy 4813.45 nJ · checksum 2 · IDENTICAL
+  gsic-one    UNIPROC MATMUL   ticks 629 · energy 3839.4 nJ · checksum 2 · IDENTICAL
+  mcu-class   MCU COUNTER      ticks 465 · energy 338.4 nJ · checksum 5050 · IDENTICAL
+
+Verdict: ALL TWIN PROOFS GREEN. The answer never moves; the ticks do.

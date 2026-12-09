@@ -1,0 +1,71 @@
+{
+  "format": "GSIC-SYSTEM-1",
+  "id": "m3-class",
+  "name": "M3-Class Hybrid SoC",
+  "compatibility": "M3-class topology (clean-room)",
+  "desc": "The performance-hybrid archetype of the M3 generation: four performance cores, four efficiency cores, unified shared memory, and an accelerator complex — with the proprietary GPU deleted and the open TEJAS fabric in its seat. The GPU end card, applied to compatibility itself.",
+  "process": "CLOUD-180",
+  "cores": [
+    {
+      "name": "P0",
+      "kind": "P",
+      "ipc": 2,
+      "energyScale": 1
+    },
+    {
+      "name": "P1",
+      "kind": "P",
+      "ipc": 2,
+      "energyScale": 1
+    },
+    {
+      "name": "P2",
+      "kind": "P",
+      "ipc": 2,
+      "energyScale": 1
+    },
+    {
+      "name": "P3",
+      "kind": "P",
+      "ipc": 2,
+      "energyScale": 1
+    },
+    {
+      "name": "E0",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.6
+    },
+    {
+      "name": "E1",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.6
+    },
+    {
+      "name": "E2",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.6
+    },
+    {
+      "name": "E3",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.6
+    }
+  ],
+  "memory": {
+    "words": 2048
+  },
+  "fabric": {
+    "rows": 6,
+    "cols": 8
+  },
+  "sharedBase": 14320,
+  "notes": [
+    "Clean-room educational model: public microarchitecture concepts only — no proprietary RTL, microcode, or ISA encodings.",
+    "P/E hybrid clusters + unified memory: the public M3-class design archetype.",
+    "GPU/NE complex replaced by TEJAS-1 (8×6 = 48 PEs) — open silicon in the accelerator seat."
+  ]
+}

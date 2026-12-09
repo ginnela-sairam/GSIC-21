@@ -1,0 +1,25 @@
+# ============================================================
+#  SENSOR HUB — an interface contract over XINS itself.
+#  The chip must bind its three extensions with declared
+#  latency/energy, and behave. CRC8("GSIC") = 116, frozen.
+# ============================================================
+gspec SENSOR-HUB/1.0
+by "ACME Robotics"
+program "aisc"
+chip pragati
+
+require INTERFACE "the chip binds its sensor, checksum and pack units"
+    xins SENS exists
+    xins SENS cycles <= 2
+    xins CRC8 exists
+    xins CRC8 energy <= 4 nJ
+    xins PACK exists
+end
+
+require BEHAVIOR "a sample is taken, checksummed, spoken"
+    exit == 0
+    state == halted
+    uart emits "116"
+    reg R8 == 116
+end
+

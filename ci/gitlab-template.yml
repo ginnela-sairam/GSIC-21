@@ -1,0 +1,42 @@
+# ============================================================================
+#  GSIC-21 · GitLab CI template (Iteration 19 · INDUSTRY)
+# ============================================================================
+#  Copy into your repo as .gitlab-ci.yml (or include: it remotely).
+#  The gate runs the same deterministic Machine everywhere — a red
+#  requirement is red on every runner on Earth.
+# ============================================================================
+image: oven/bun:latest
+
+stages:
+  - verify
+  - contracts
+
+variables:
+  DEBIAN_FRONTEND: noninteractive
+
+gsic-battery:
+  stage: verify
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq python3 gcc make >/dev/null
+  script:
+    - |
+      for suite in test-gsic test-gscript test-gtest test-gpower test-cluster \
+                   test-tejas test-bridge test-gsec test-registry test-synth \
+                   test-fab test-tensor test-net test-gquery test-academy \
+                   test-gspec test-sdk-python test-sdk-c test-sdk-rust test-ci; do
+        echo "===== ${suite} ====="
+        bun "scripts/${suite}.ts" || exit 1
+      done
+
+gsic-contracts:
+  stage: contracts
+  script:
+    # every shipped sample must PASS
+    - bun scripts/ci-gate.ts --contract ci/samples/add2-acceptance.gspec
+    - bun scripts/ci-gate.ts --contract ci/samples/clock-discipline.gspec
+    - bun scripts/ci-gate.ts --contract ci/samples/sensor-hub.gspec
+    # the negative control must FAIL (a gate that cannot say NO is not a gate)
+    - |
+      if bun scripts/ci-gate.ts --contract ci/samples/violation.gspec; then
+        echo "the violation contract must fail the gate"; exit 1
+      fi

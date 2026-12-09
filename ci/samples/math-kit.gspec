@@ -1,0 +1,30 @@
+# ============================================================
+#  MATH KIT — a silicon dependency contract.
+#  This program cannot even ASSEMBLE without ARYABHATA-G1;
+#  the contract makes that dependency explicit law.
+#  Measured: 873 cycles, 1090 nJ, isqrt(2e9) = 44721.
+# ============================================================
+gspec MATH-KIT/1.0
+by "Numerics Inc."
+program "mathpack"
+chip aryabhata
+
+require EXTENSIONS "the five math units must be bound"
+    xins MULH exists
+    xins SQRT exists
+    xins POPC exists
+    xins CLZ exists
+    xins BSWAP exists
+end
+
+require CORRECTNESS "the answers are the right answers"
+    exit == 0
+    state == halted
+    uart emits "44721"
+end
+
+require BUDGET "and they arrive on time"
+    cycles <= 1200
+    energy <= 1500 nJ
+end
+

@@ -1,0 +1,210 @@
+{
+  "gsa": {
+    "format": "GAF-1",
+    "tool": "GSIC-21 FABRIC 1.0",
+    "authors": [
+      "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
+      "Z.AI"
+    ],
+    "license": "Apache-2.0",
+    "created": "2026-11-01T00:00:00.000Z"
+  },
+  "chip": {
+    "name": "ARYABHATA-G1",
+    "version": "1.0.0",
+    "vendor": "GSIC Community",
+    "desc": "Mathematics accelerator — named for Aryabhata (476-550 CE). High-word multiply, integer square root and bit tricks, each as one instruction.",
+    "pinsInCount": 4,
+    "pinsOutCount": 4,
+    "banksIn": [
+      {
+        "name": "operands",
+        "count": 4
+      }
+    ],
+    "banksOut": [
+      {
+        "name": "flags",
+        "count": 4
+      }
+    ],
+    "memWords": 8192,
+    "regs": [
+      {
+        "name": "ops",
+        "width": 32,
+        "init": 0
+      }
+    ],
+    "xins": [
+      {
+        "name": "MULH",
+        "slot": 0,
+        "operands": [
+          "rd",
+          "rs",
+          "rt"
+        ],
+        "cycles": 4,
+        "energy": 4,
+        "doc": "High 32 bits of the 64-bit product rs x rt (16-bit limb method)."
+      },
+      {
+        "name": "SQRT",
+        "slot": 1,
+        "operands": [
+          "rd",
+          "rs"
+        ],
+        "cycles": 16,
+        "energy": 9,
+        "doc": "Integer square root of rs (0..2^31-1). Negative input faults."
+      },
+      {
+        "name": "POPC",
+        "slot": 2,
+        "operands": [
+          "rd",
+          "rs"
+        ],
+        "cycles": 1,
+        "energy": 1,
+        "doc": "Population count — how many bits of rs are set."
+      },
+      {
+        "name": "CLZ",
+        "slot": 3,
+        "operands": [
+          "rd",
+          "rs"
+        ],
+        "cycles": 1,
+        "energy": 1,
+        "doc": "Count leading zeros of rs (32 for zero)."
+      },
+      {
+        "name": "BSWAP",
+        "slot": 4,
+        "operands": [
+          "rd",
+          "rs"
+        ],
+        "cycles": 1,
+        "energy": 1,
+        "doc": "Reverse the four bytes of rs (big-endian <-> little-endian)."
+      }
+    ]
+  },
+  "source": "/*\n * ARYABHATA-G1 — the mathematics accelerator.\n * Five custom instructions no base ISA has:\n *   X0 MULH   high 32 bits of a 64-bit product\n *   X1 SQRT   integer square root (Newton's method)\n *   X2 POPC   population count\n *   X3 CLZ    count leading zeros\n *   X4 BSWAP  byte swap\n */\nchip ARYABHATA-G1 {\n    version \"1.0.0\"\n    vendor  \"GSIC Community\"\n    desc    \"Mathematics accelerator — named for Aryabhata (476-550 CE). High-word multiply, integer square root and bit tricks, each as one instruction.\"\n\n    core AISC1\n\n    pins {\n        in  operands[4]    // IN0..IN3\n        out flags[4]       // OUT0..OUT3\n    }\n\n    mem { ram 8192 words }\n\n    regs {\n        ops : u32 = 0;     // counts extension calls (CSR-style state)\n    }\n\n    xins {\n        MULH rd, rs, rt cycles 4 energy 4\n            \"High 32 bits of the 64-bit product rs x rt (16-bit limb method).\"\n        {\n            let a0 = rs & 0xFFFF;\n            let a1 = (rs >>> 16) & 0xFFFF;\n            let b0 = rt & 0xFFFF;\n            let b1 = (rt >>> 16) & 0xFFFF;\n            let p00 = a0 * b0;\n            let p01 = a0 * b1;\n            let p10 = a1 * b0;\n            let p11 = a1 * b1;\n            let mid = (p00 >>> 16) + (p01 & 0xFFFF) + (p10 & 0xFFFF);\n            rd = p11 + (mid >>> 16) + (p01 >>> 16) + (p10 >>> 16);\n            ops = ops + 1;\n        }\n\n        SQRT rd, rs cycles 16 energy 9\n            \"Integer square root of rs (0..2^31-1). Negative input faults.\"\n        {\n            if (rs < 0) {\n                fault(\"SQRT of a negative operand\");\n            }\n            if (rs == 0) {\n                rd = 0;\n            } else {\n                let g = rs;\n                let i = 0;\n                while (i < 24) {\n                    g = (g + rs / g) >>> 1;      // Newton's iteration\n                    i = i + 1;\n                }\n                while (g > 0 && rs / g < g) {     // settle the +/-1 wobble\n                    g = g - 1;\n                }\n                rd = g;\n            }\n            ops = ops + 1;\n        }\n\n        POPC rd, rs cycles 1 energy 1\n            \"Population count — how many bits of rs are set.\"\n        {\n            let v = rs;\n            let n = 0;\n            while (v != 0) {\n                n = n + (v & 1);\n                v = v >>> 1;\n            }\n            rd = n;\n            ops = ops + 1;\n        }\n\n        CLZ rd, rs cycles 1 energy 1\n            \"Count leading zeros of rs (32 for zero).\"\n        {\n            let n = 0;\n            let i = 0;\n            while (i < 32) {\n                if (((rs >>> (31 - i)) & 1) == 1) {\n                    i = 32;                       // found the highest set bit\n                } else {\n                    n = n + 1;\n                    i = i + 1;\n                }\n            }\n            rd = n;\n            ops = ops + 1;\n        }\n\n        BSWAP rd, rs cycles 1 energy 1\n            \"Reverse the four bytes of rs (big-endian <-> little-endian).\"\n        {\n            rd = ((rs & 0xFF) << 24) | ((rs & 0xFF00) << 8)\n               | ((rs >>> 8) & 0xFF00) | ((rs >>> 24) & 0xFF);\n            ops = ops + 1;\n        }\n    }\n\n    // self-certification — verified math, deterministic faults\n    vectors {\n        MULH (123, 456)          => 0;\n        MULH (2147483647, 2147483647) => 1073741823;\n        SQRT (2000000000, 0)     => 44721;\n        SQRT (0, 0)              => 0;\n        POPC (-1, 0)             => 32;\n        CLZ  (1, 0)              => 31;\n        BSWAP (305419896, 0)     => 2018915346;\n        SQRT (-1, 0)             => FAULT;\n    }\n}",
+  "vectors": [
+    {
+      "ext": "MULH",
+      "slot": 0,
+      "rs": 123,
+      "rt": 456,
+      "expect": 0,
+      "expectFault": false,
+      "line": 109
+    },
+    {
+      "ext": "MULH",
+      "slot": 0,
+      "rs": 2147483647,
+      "rt": 2147483647,
+      "expect": 1073741823,
+      "expectFault": false,
+      "line": 110
+    },
+    {
+      "ext": "SQRT",
+      "slot": 1,
+      "rs": 2000000000,
+      "rt": 0,
+      "expect": 44721,
+      "expectFault": false,
+      "line": 111
+    },
+    {
+      "ext": "SQRT",
+      "slot": 1,
+      "rs": 0,
+      "rt": 0,
+      "expect": 0,
+      "expectFault": false,
+      "line": 112
+    },
+    {
+      "ext": "POPC",
+      "slot": 2,
+      "rs": -1,
+      "rt": 0,
+      "expect": 32,
+      "expectFault": false,
+      "line": 113
+    },
+    {
+      "ext": "CLZ",
+      "slot": 3,
+      "rs": 1,
+      "rt": 0,
+      "expect": 31,
+      "expectFault": false,
+      "line": 114
+    },
+    {
+      "ext": "BSWAP",
+      "slot": 4,
+      "rs": 305419896,
+      "rt": 0,
+      "expect": 2018915346,
+      "expectFault": false,
+      "line": 115
+    },
+    {
+      "ext": "SQRT",
+      "slot": 1,
+      "rs": -1,
+      "rt": 0,
+      "expect": null,
+      "expectFault": true,
+      "line": 116
+    }
+  ],
+  "resources": {
+    "process": "CLOUD-180",
+    "areaMM2": 3.879,
+    "coreMM2": 1.2,
+    "sramMM2": 2,
+    "padsMM2": 0.064,
+    "xinsMM2": 0.6,
+    "regsMM2": 0.015,
+    "pinsIn": 4,
+    "pinsOut": 4,
+    "pinCount": 8,
+    "memWords": 8192,
+    "memKiB": 32,
+    "extensions": 5,
+    "regs": 1,
+    "avgLatency": 4.6,
+    "avgOpEnergy": 3.2,
+    "energyClass": "A+",
+    "complexity": 46,
+    "gslLines": 118
+  },
+  "lint": [
+    {
+      "severity": "info",
+      "code": "F009",
+      "message": "118 lines of GSL · 5 extensions · 1 chip registers · 8 vectors."
+    }
+  ],
+  "lineage": {
+    "parent": null,
+    "note": "Fork lineage — the artifact this chip was edited from. Recorded outside the content hash."
+  },
+  "integrity": {
+    "algorithm": "gsic-sha256-v1",
+    "payloadHash": "f1cda8e8ed41a5042ed199e6c7399e4ccadeafcad2f2f29aed08142c3b8bd633",
+    "artifactId": "ARYABHATA-G1@f1cda8e8"
+  }
+}

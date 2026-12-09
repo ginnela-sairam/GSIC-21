@@ -1,0 +1,30 @@
+{
+  "name": "@gsic21/core",
+  "version": "2.7.0",
+  "description": "Standalone zero-UI GSIC-21 core library: AISC-1/AISC-64 ISA, GSL v2, GFlow v2, OMKAR-X fabric, MANAS-X NPU, GSP-2 protocol, SystemVerilog RTL, and OpenROAD Sky130 tapeout.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gsic-21/gsic-21"
+  },
+  "homepage": "https://github.com/gsic-21/gsic-21",
+  "keywords": [
+    "gsic21",
+    "silicon",
+    "riscv",
+    "systemverilog",
+    "fpga",
+    "sky130",
+    "openroad",
+    "npu"
+  ]
+}

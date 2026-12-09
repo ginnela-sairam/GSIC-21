@@ -1,0 +1,47 @@
+; ============================================================
+;  GSIC-21 · DETERMINISM PROOF
+;  CYCLE and EREG are architectural registers. The same
+;  program ALWAYS costs the same time and energy. Run this
+;  a hundred times — the answer never changes.
+; ============================================================
+.org 0
+  RDCY R1               ; marker A
+  LDI  R3, 100
+l:
+  DEC  R3
+  JNZ  l                ; 100 iterations x 2 cycles
+  RDCY R2               ; marker B
+  SUB  R4, R2, R1       ; elapsed cycles
+  MOV  R1, R4
+  CALL print_dec        ; prints 202
+  LDI  R7, 10
+  TXP  R7
+
+  RDER R5               ; energy so far, in nano-joules
+  MOV  R1, R5
+  CALL print_dec
+  LDI  R7, 10
+  TXP  R7
+  HALT 0
+
+; ---- print_dec : writes R1 (unsigned) to the UART console ----
+; clobbers R2, R3, R5
+print_dec:
+  LDI  R5, 10           ; divisor
+  LDI  R2, 0            ; digit count
+pd_loop:
+  MOD  R3, R1, R5       ; next digit
+  PSH  R3
+  ADDI R2, R2, 1
+  DIV  R1, R1, R5
+  JNZ  pd_loop
+pd_out:
+  CMPI R2, 0            ; more digits on the stack?
+  JZ   pd_done
+  POP  R3
+  ADDI R3, R3, 48       ; '0'
+  TXP  R3
+  DEC  R2
+  JMP  pd_out
+pd_done:
+  RET

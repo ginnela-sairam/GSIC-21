@@ -1,0 +1,47 @@
+{
+  "format": "GSIC-UBR-1",
+  "id": "gsic-one",
+  "name": "GSIC-ONE — The Native System",
+  "compatibility": "GSIC-native",
+  "desc": "Our own reference system: one performance AISC-1 core and the TEJAS-1 fabric, unified memory between. The minimal honest post-GPU machine — every GSIC concept visible on one die.",
+  "process": "CLOUD-180",
+  "map": "UBR-1",
+  "blocks": [
+    {
+      "id": "p0",
+      "kind": "core",
+      "label": "P0",
+      "clock": 2,
+      "energyScale": 1,
+      "role": "P"
+    },
+    {
+      "id": "tejas",
+      "kind": "fabric",
+      "label": "TEJAS 4×8",
+      "rows": 4,
+      "cols": 8,
+      "kernels": [
+        "matmul8",
+        "dot8",
+        "vecadd8",
+        "relu8",
+        "fir4"
+      ]
+    }
+  ],
+  "links": [],
+  "shared": {
+    "words": 1024,
+    "banks": 2
+  },
+  "interconnect": {
+    "latency": 1,
+    "bandwidth": 8
+  },
+  "notes": [
+    "The GSIC-native reference: no compatibility pretense, pure AISC + TEJAS.",
+    "The machine the End-Card Benchmarks run on, in system form.",
+    "Compiled from the shipped GSIC-SYSTEM-1 profile with the UBR-1 map — mailboxes, DMA and the uniform engine door enabled."
+  ]
+}

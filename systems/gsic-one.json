@@ -1,0 +1,28 @@
+{
+  "format": "GSIC-SYSTEM-1",
+  "id": "gsic-one",
+  "name": "GSIC-ONE — The Native System",
+  "compatibility": "GSIC-native",
+  "desc": "Our own reference system: one performance AISC-1 core and the TEJAS-1 fabric, unified memory between. The minimal honest post-GPU machine — every GSIC concept visible on one die.",
+  "process": "CLOUD-180",
+  "cores": [
+    {
+      "name": "P0",
+      "kind": "P",
+      "ipc": 2,
+      "energyScale": 1
+    }
+  ],
+  "memory": {
+    "words": 1024
+  },
+  "fabric": {
+    "rows": 4,
+    "cols": 8
+  },
+  "sharedBase": 15344,
+  "notes": [
+    "The GSIC-native reference: no compatibility pretense, pure AISC + TEJAS.",
+    "The machine the End-Card Benchmarks run on, in system form."
+  ]
+}

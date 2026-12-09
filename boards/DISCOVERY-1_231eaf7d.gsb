@@ -1,0 +1,74 @@
+{
+  "gsb": {
+    "format": "GSB-1",
+    "tool": "GSIC-21 BOARD 1.0",
+    "authors": [
+      "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
+      "Z.AI"
+    ],
+    "license": "Apache-2.0",
+    "created": "2026-11-04T08:36:49.842Z"
+  },
+  "board": {
+    "name": "DISCOVERY-1",
+    "version": "1.0.0",
+    "vendor": "GSIC Community",
+    "desc": "The CPU discovers a GAGAN and an ARYABHATA by name hash, asks both a question, prints the answers.",
+    "sockets": [
+      {
+        "name": "CPU",
+        "chipRef": "PRAGATI-G1",
+        "chip": "PRAGATI-G1",
+        "rate": 32,
+        "programWords": 58
+      },
+      {
+        "name": "IO",
+        "chipRef": "GAGAN-C1",
+        "chip": "GAGAN-C1",
+        "rate": 24,
+        "programWords": 12
+      },
+      {
+        "name": "MATH",
+        "chipRef": "ARYABHATA-G1",
+        "chip": "ARYABHATA-G1",
+        "rate": 32,
+        "programWords": 12
+      }
+    ],
+    "wires": [],
+    "buses": [],
+    "mailbox": {
+      "present": true,
+      "base": 4000,
+      "sockets": [
+        "CPU",
+        "IO",
+        "MATH"
+      ]
+    }
+  },
+  "source": "/*\n * DISCOVERY-1 — chips find each other.\n * The CPU searches the backplane for a GAGAN and an ARYABHATA by\n * name hash — it never assumes which socket they sit in. Then it\n * asks both a question over the GICP mailbox; each answers its\n * sender (ICSRC). Try rearranging the sockets: discovery still works.\n */\nboard DISCOVERY-1 {\n    version \"1.0.0\"\n    vendor  \"GSIC Community\"\n    desc    \"The CPU discovers a GAGAN and an ARYABHATA by name hash, asks both a question, prints the answers.\"\n\n    socket CPU {\n        chip PRAGATI-G1\n        rate 32\n        program {\n; CPU — discovers the GAGAN and the ARYABHATA by NAME HASH,\n; then asks both a question and prints the answers.\n;\n;  R9 = mailbox base   R3 = scan index   R2 = peer count\n;  R5 = the name hash being searched for\nstart:\n  LDI  R9, 4000\n  LD   R2, R9, 2         ; ICNPE — who is on this board?\n\n  ; --- find the GAGAN ---\n  LDI  R3, 0\n  LDI  R5, 0xDDAC\n  LDIH R5, 0xAFA5\nscan_io:\n  ST   R9, 3, R3         ; ICSEL = i\n  LD   R4, R9, 5         ; ICNMH — who are you?\n  CMP  R4, R5\n  JZ   found_io\n  INC  R3\n  CMP  R2, R3\n  JNZ  scan_io\n  HALT 1                 ; the GAGAN is not on this board\n\nfound_io:\n  LDI  R6, 144\n  ST   R9, 6, R6         ; ICTX — 144, please\n\n  ; --- find the ARYABHATA ---\n  LDI  R3, 0\n  LDI  R5, 0xEF8D\n  LDIH R5, 0x9614\nscan_math:\n  ST   R9, 3, R3\n  LD   R4, R9, 5\n  CMP  R4, R5\n  JZ   found_math\n  INC  R3\n  CMP  R2, R3\n  JNZ  scan_math\n  HALT 2\n\nfound_math:\n  ST   R9, 6, R6         ; ICTX — and 144 for you, professor\n\n  ; --- collect and print both answers ---\n  CALL wait_rx\n  MOV  R1, R8\n  CALL print_dec\n  LDI  R7, 32            ; ' '\n  TXP  R7\n  CALL wait_rx\n  MOV  R1, R8\n  CALL print_dec\n  LDI  R7, 10            ; newline\n  TXP  R7\n  HALT 0\n\n; ---- wait_rx : block until a word arrives, pop it into R8 ----\nwait_rx:\n  LD   R8, R9, 8         ; ICSTAT\n  ANDI R8, R8, 1         ; bit 0 = inbox empty\n  JNZ  wait_rx\n  LD   R8, R9, 7         ; ICRX\n  RET\n\n; ---- print_dec : writes R1 (unsigned) to the UART stream ----\n; clobbers R2, R3, R5\nprint_dec:\n  LDI  R5, 10\n  LDI  R2, 0\npd_loop:\n  MOD  R3, R1, R5\n  PSH  R3\n  ADDI R2, R2, 1\n  DIV  R1, R1, R5\n  JNZ  pd_loop\npd_out:\n  CMPI R2, 0\n  JZ   pd_done\n  POP  R3\n  ADDI R3, R3, 48\n  TXP  R3\n  DEC  R2\n  JMP  pd_out\npd_done:\n  RET\n\n        }\n    }\n    socket IO {\n        chip GAGAN-C1\n        rate 24\n        program {\n; IO — the GAGAN answers whoever calls.\n; Reply-to-sender: ICSRC says who asked, ICSEL aims the answer.\nstart:\n  LDI  R9, 4000\nloop:\n  LD   R7, R9, 8         ; ICSTAT\n  ANDI R7, R7, 1\n  JNZ  loop              ; inbox empty — wait\n  LD   R1, R9, 7         ; ICRX — the request word\n  LD   R2, R9, 9         ; ICSRC — who asked?\n  ST   R9, 3, R2         ; ICSEL = the asker\n  XINS PKTIN, R3, R1, R0 ; snapshot word from the request slot\n  ST   R9, 6, R3         ; ICTX — the answer\n  LDI  R7, 105           ; 'i'\n  TXP  R7\n  JMP  loop\n        }\n    }\n    socket MATH {\n        chip ARYABHATA-G1\n        rate 32\n        program {\n; MATH — the square-root oracle. Same reply-to-sender discipline.\nstart:\n  LDI  R9, 4000\nloop:\n  LD   R7, R9, 8\n  ANDI R7, R7, 1\n  JNZ  loop\n  LD   R1, R9, 7         ; n\n  LD   R2, R9, 9         ; who asked\n  ST   R9, 3, R2\n  XINS SQRT, R3, R1, R0  ; R3 = isqrt(n)\n  ST   R9, 6, R3         ; the answer\n  LDI  R7, 109           ; 'm'\n  TXP  R7\n  JMP  loop\n        }\n    }\n\n    mailbox { base 4000  sockets CPU, IO, MATH }\n}",
+  "chips": {},
+  "resources": {
+    "sockets": 3,
+    "wires": 0,
+    "buses": 0,
+    "netBits": 0,
+    "mailboxSockets": 3,
+    "programWords": 82,
+    "totalRate": 88,
+    "maxRate": 32
+  },
+  "lint": [],
+  "lineage": {
+    "parent": null,
+    "note": "Fork lineage — the board this one was edited from. Recorded outside the content hash."
+  },
+  "integrity": {
+    "algorithm": "gsic-sha256-v1",
+    "payloadHash": "231eaf7d8263a44a4229aa930fd3a54bea19f9248c52e33d4363c3a694a4e978",
+    "artifactId": "DISCOVERY-1@231eaf7d"
+  }
+}

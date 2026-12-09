@@ -1,0 +1,39 @@
+name: GSIC-21 University Classroom Autograder
+
+on:
+  push:
+    branches: [main, master, "submission/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  autograde-gsic21-labs:
+    name: Grade 18 Academy Labs & Standalone GCONF-3.0 Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Student Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun Runtime
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install Dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run Standalone Language-Independent Conformance Suite (gconf)
+        run: bun scripts/gconf.ts
+
+      - name: Run Deterministic 18-Lab University Autograder
+        run: bun academy-pack/grade.ts
+
+      - name: Emit Signed JSON Transcript Artifact
+        run: bun academy-pack/grade.ts --json > classroom-transcript.json
+
+      - name: Upload Student Transcript Ledger
+        uses: actions/upload-artifact@v4
+        with:
+          name: gsic21-classroom-transcript
+          path: classroom-transcript.json

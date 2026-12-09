@@ -1,0 +1,25 @@
+[battery] dev server UP
+test-gscript | exit=0 |   RESULT: 131 passed, 0 failed, 131 total
+test-gtest | exit=0 |   GTEST: 93 passed, 0 failed
+test-gpower | exit=0 |   GPOWER: 89 passed, 0 failed
+test-cluster | exit=0 | ✅ ALL GSIC-21 ITERATION 7 CHECKS PASSED (119)
+test-tejas | exit=0 |   ✅ ALL GSIC-21 ITERATION 5 “TEJAS” CHECKS PASSED
+test-bridge | exit=0 |   ITERATION 6 “BRIDGE”: 100 passed, 0 failed
+test-gsec | exit=0 |   GSEC: 133 passed, 0 failed
+test-rpi-gateway | exit=0 | RPI GATEWAY WIRE CHECK: 8 passed, 0 failed
+test-registry | exit=0 |   REGISTRY: 119 passed, 0 failed
+test-gsic | exit=0 | ✅ ALL GSIC-21 ITERATION 1+2+3+4 CHECKS PASSED
+test-synth | exit=0 | GSY-1 SYNTH battery: 65 passed, 0 failed (twin-proof sections SKIPPED — install yosys+iverilog to unlock)
+test-fab | exit=0 | FAB battery: 16 passed, 0 failed (some sections SKIPPED — install yosys/klayout to unlock)
+test-tensor | exit=0 |   MANAS TENSOR battery: 66 passed, 0 failed
+test-net | exit=0 | ✅ ALL GSIC-21 ITERATION 16 "NET" CHECKS PASSED (126)
+test-gquery | exit=0 | GQUERY OBSERVE battery: 145 passed, 0 failed
+test-academy | exit=0 | ITERATION 18 ACADEMY: 156 passed, 0 failed
+test-gspec | exit=0 | GSPEC battery: 114 passed, 0 failed
+test-sdk-python | exit=0 | PYTHON SDK battery: 42 passed, 0 failed
+test-sdk-c | exit=0 | C SDK battery: 24 passed, 0 failed
+test-sdk-rust | exit=0 | RUST SDK battery: 18 passed, 0 failed, 2 skipped (compile-gated)
+test-ci | exit=0 | CI battery: 36 passed, 0 failed
+test-standards | exit=0 | STANDARD battery: 82 passed, 0 failed
+test-omkar | exit=0 | OMKAR battery: 115 passed, 0 failed
+TOTAL passed=1552 failed_suites=0

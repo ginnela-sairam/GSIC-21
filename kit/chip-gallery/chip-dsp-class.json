@@ -1,0 +1,39 @@
+{
+  "format": "GSIC-UBR-1",
+  "id": "dsp-class",
+  "name": "DSP-Class Signal Processor",
+  "compatibility": "signal-processor archetype",
+  "desc": "The signal archetype: one efficiency core and a user-defined custom block — an 8-tap FIR conv1d engine written in the graph itself. Any block you can describe is a block you can run.",
+  "process": "CLOUD-180",
+  "map": "UBR-1",
+  "blocks": [
+    {
+      "id": "e0",
+      "kind": "core",
+      "label": "E0",
+      "clock": 1,
+      "energyScale": 0.6,
+      "role": "E"
+    },
+    {
+      "id": "fir",
+      "kind": "custom",
+      "label": "FIR 8-tap",
+      "op": "conv1d",
+      "taps": 8
+    }
+  ],
+  "links": [],
+  "shared": {
+    "words": 512,
+    "banks": 1
+  },
+  "interconnect": {
+    "latency": 0,
+    "bandwidth": 2
+  },
+  "notes": [
+    "Clean-room educational model of a public design archetype — no proprietary RTL, microcode or ISA encodings.",
+    "A custom block is three JSON fields: op, taps, clock. It fires through the same engine door as the fabric."
+  ]
+}

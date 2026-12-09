@@ -1,0 +1,89 @@
+{
+  "gsb": {
+    "format": "GSB-1",
+    "tool": "GSIC-21 BOARD 1.0",
+    "authors": [
+      "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
+      "Z.AI"
+    ],
+    "license": "Apache-2.0",
+    "created": "2026-11-04T08:36:49.829Z"
+  },
+  "board": {
+    "name": "RING-3",
+    "version": "1.0.0",
+    "vendor": "GSIC Community",
+    "desc": "Three PRAGATIs in a signal ring — a pulse travels the board forever, one hop per tick.",
+    "sockets": [
+      {
+        "name": "A",
+        "chipRef": "PRAGATI-G1",
+        "chip": "PRAGATI-G1",
+        "rate": 8,
+        "programWords": 11
+      },
+      {
+        "name": "B",
+        "chipRef": "PRAGATI-G1",
+        "chip": "PRAGATI-G1",
+        "rate": 8,
+        "programWords": 3
+      },
+      {
+        "name": "C",
+        "chipRef": "PRAGATI-G1",
+        "chip": "PRAGATI-G1",
+        "rate": 8,
+        "programWords": 3
+      }
+    ],
+    "wires": [
+      {
+        "from": "A.OUT0",
+        "to": [
+          "B.IN0"
+        ]
+      },
+      {
+        "from": "B.OUT0",
+        "to": [
+          "C.IN0"
+        ]
+      },
+      {
+        "from": "C.OUT0",
+        "to": [
+          "A.IN0"
+        ]
+      }
+    ],
+    "buses": [],
+    "mailbox": {
+      "present": false,
+      "base": 0,
+      "sockets": []
+    }
+  },
+  "source": "/*\n * RING-3 — three chips in a signal ring.\n * A injects a pulse; B and C repeat it; the pulse circles forever,\n * one hop per board tick. Watch it travel on the board diagram.\n */\nboard RING-3 {\n    version \"1.0.0\"\n    vendor  \"GSIC Community\"\n    desc    \"Three PRAGATIs in a signal ring — a pulse travels the board forever, one hop per tick.\"\n\n    socket A {\n        chip PRAGATI-G1\n        rate 8\n        program {\n; A — the pulse injector: every 6th loop, force OUT0 high\nstart:\n  LDI  R4, 0\nloop:\n  INC  R4\n  CMPI R4, 6\n  JZ   pulse\n  PINR R1, 0\n  PINW R1, 0\n  JMP  loop\npulse:\n  LDI  R1, 1\n  PINW R1, 0\n  LDI  R4, 0\n  JMP  loop\n        }\n    }\n    socket B {\n        chip PRAGATI-G1\n        rate 8\n        program {\n; B/C — one-tick repeaters: OUT0 mirrors IN0\nloop:\n  PINR R1, 0\n  PINW R1, 0\n  JMP  loop\n        }\n    }\n    socket C {\n        chip PRAGATI-G1\n        rate 8\n        program {\n; B/C — one-tick repeaters: OUT0 mirrors IN0\nloop:\n  PINR R1, 0\n  PINW R1, 0\n  JMP  loop\n        }\n    }\n\n    wire { A.OUT0 -> B.IN0 }\n    wire { B.OUT0 -> C.IN0 }\n    wire { C.OUT0 -> A.IN0 }\n}",
+  "chips": {},
+  "resources": {
+    "sockets": 3,
+    "wires": 3,
+    "buses": 0,
+    "netBits": 6,
+    "mailboxSockets": 0,
+    "programWords": 17,
+    "totalRate": 24,
+    "maxRate": 8
+  },
+  "lint": [],
+  "lineage": {
+    "parent": null,
+    "note": "Fork lineage — the board this one was edited from. Recorded outside the content hash."
+  },
+  "integrity": {
+    "algorithm": "gsic-sha256-v1",
+    "payloadHash": "5546eb6f9f907918853971837c3941508058ce67d169eedcd4c22c35a8e1d428",
+    "artifactId": "RING-3@5546eb6f"
+  }
+}

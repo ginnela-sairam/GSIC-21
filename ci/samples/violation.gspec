@@ -1,0 +1,23 @@
+# ============================================================================
+#  VIOLATION — a contract that MUST fail the gate (the CI negative control)
+# ============================================================================
+#  The battery and the CI workflow run this contract and REQUIRE the gate
+#  to reject it (nonzero exit). A gate that cannot say NO is not a gate.
+#  Every bound here is deliberately violated by the evidence (add2:
+#  130 cycles, 162 nJ, prints "3996").
+gspec VIOLATION/1.0
+by "the CI negative control"
+program "add2"
+chip pragati
+
+require TOO_SLOW "impossible latency"
+    cycles <= 50
+end
+
+require WRONG_ANSWER "impossible output"
+    uart emits "9999"
+end
+
+require TOO_THIRSTY "impossible energy"
+    energy <= 100 nJ
+end

@@ -1,0 +1,91 @@
+{
+  "gsb": {
+    "format": "GSB-1",
+    "tool": "GSIC-21 BOARD 1.0",
+    "authors": [
+      "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
+      "Z.AI"
+    ],
+    "license": "Apache-2.0",
+    "created": "2026-11-04T08:36:49.846Z"
+  },
+  "board": {
+    "name": "PIPELINE-1",
+    "version": "1.0.0",
+    "vendor": "GSIC Community",
+    "desc": "Sense over the SENSE bus, compute on the math oracle, answer over the mailbox — three chips, one pipeline.",
+    "sockets": [
+      {
+        "name": "G",
+        "chipRef": "GAGAN-C1",
+        "chip": "GAGAN-C1",
+        "rate": 24,
+        "programWords": 19
+      },
+      {
+        "name": "CPU",
+        "chipRef": "PRAGATI-G1",
+        "chip": "PRAGATI-G1",
+        "rate": 32,
+        "programWords": 43
+      },
+      {
+        "name": "M",
+        "chipRef": "ARYABHATA-G1",
+        "chip": "ARYABHATA-G1",
+        "rate": 32,
+        "programWords": 15
+      }
+    ],
+    "wires": [
+      {
+        "from": "CPU.OUT0",
+        "to": [
+          "G.IN4"
+        ]
+      }
+    ],
+    "buses": [
+      {
+        "name": "SENSE",
+        "width": 4,
+        "drive": "G.OUT[0..3]",
+        "listens": [
+          "CPU.IN[0..3]",
+          "M.IN[0..3]"
+        ]
+      }
+    ],
+    "mailbox": {
+      "present": true,
+      "base": 4000,
+      "sockets": [
+        "G",
+        "CPU",
+        "M"
+      ]
+    }
+  },
+  "source": "/*\n * PIPELINE-1 — sense, compute, answer — across three chips.\n * The GAGAN senses (XINS PKTIN) and publishes on the SENSE[4] bus;\n * BOTH the CPU and the ARYABHATA listen (bus fan-out). The CPU\n * ships the reading to the MATH oracle over the GICP mailbox and\n * prints the square root it gets back. Mixed transports, one board.\n */\nboard PIPELINE-1 {\n    version \"1.0.0\"\n    vendor  \"GSIC Community\"\n    desc    \"Sense over the SENSE bus, compute on the math oracle, answer over the mailbox — three chips, one pipeline.\"\n\n    socket G {\n        chip GAGAN-C1\n        rate 24\n        program {\n; G — the GAGAN publishes sensor readings on the SENSE bus\n; whenever the CPU raises the request line (IN4), and only when\n; the reading CHANGES (a real sensor does not repeat itself).\nstart:\n  LDI  R9, 4000\n  LDI  R8, 0             ; slot for PKTIN\n  LDI  R7, 0             ; output shadow word\n  LDI  R11, -1           ; last published reading (none yet)\nloop:\n  PINR R1, 4             ; the request line\n  CMPI R1, 1\n  JNZ  loop\n  XINS PKTIN, R2, R8, R0 ; word = (mark<<8) | (live<<4) | noise\n  SHRI R2, R2, 4         ; the live sensor nibble (IN0..3), sampled\n  ANDI R2, R2, 15        ;   by the chip's OWN custom instruction\n  CMP  R2, R11\n  JZ   loop              ; same reading — hold the bus\n  MOV  R11, R2\n  ANDI R7, R7, -16       ; clear bits 0..3 of the shadow\n  OR   R7, R7, R2        ; place the reading on the bus bits\n  PINWB R7               ; drive the bank (bus = OUT0..3)\n  LDI  R6, 103           ; 'g'\n  TXP  R6\n  JMP  loop\n        }\n    }\n    socket CPU {\n        chip PRAGATI-G1\n        rate 32\n        program {\n; CPU — reads the SENSE bus, ships every reading to the MATH\n; oracle, prints the square root it gets back.\nstart:\n  LDI  R9, 4000\n  LDI  R10, 1\n  PINW R10, 0            ; raise the request line to G\n\n  ; --- find the ARYABHATA (the math oracle) ---\n  LD   R2, R9, 2\n  LDI  R3, 0\n  LDI  R5, 0xEF8D\n  LDIH R5, 0x9614\nscan:\n  ST   R9, 3, R3\n  LD   R4, R9, 5\n  CMP  R4, R5\n  JZ   found\n  INC  R3\n  CMP  R2, R3\n  JNZ  scan\n  HALT 2\n\nfound:\nwait_reading:\n  PINRB R6\n  ANDI  R6, R6, 15       ; the SENSE bus\n  JNZ   got              ; wait for a non-zero reading\n  JMP   wait_reading\ngot:\n  ST   R9, 6, R6         ; ICTX — here is a number, professor\nwait_answer:\n  LD   R8, R9, 8\n  ANDI R8, R8, 1\n  JNZ  wait_answer\n  LD   R1, R9, 7         ; ICRX — isqrt(reading)\n  CALL print_dec\n  LDI  R7, 10\n  TXP  R7\n  HALT 0\n\n; ---- print_dec : writes R1 (unsigned) to the UART stream ----\n; clobbers R2, R3, R5\nprint_dec:\n  LDI  R5, 10\n  LDI  R2, 0\npd_loop:\n  MOD  R3, R1, R5\n  PSH  R3\n  ADDI R2, R2, 1\n  DIV  R1, R1, R5\n  JNZ  pd_loop\npd_out:\n  CMPI R2, 0\n  JZ   pd_done\n  POP  R3\n  ADDI R3, R3, 48\n  TXP  R3\n  DEC  R2\n  JMP  pd_out\npd_done:\n  RET\n\n        }\n    }\n    socket M {\n        chip ARYABHATA-G1\n        rate 32\n        program {\n; M — the ARYABHATA: answer the sender, toggle the lamp.\nstart:\n  LDI  R9, 4000\n  LDI  R10, 0\nloop:\n  LD   R7, R9, 8\n  ANDI R7, R7, 1\n  JNZ  loop\n  LD   R1, R9, 7\n  LD   R2, R9, 9\n  ST   R9, 3, R2\n  XINS SQRT, R3, R1, R0\n  ST   R9, 6, R3\n  XORI R10, R10, 1\n  PINW R10, 0            ; the lamp toggles on every answer\n  LDI  R7, 109           ; 'm'\n  TXP  R7\n  JMP  loop\n        }\n    }\n\n    wire { CPU.OUT0 -> G.IN4 }        ; the request line\n\n    bus SENSE[4] {\n        drive  G.OUT[0..3]            ; the reading, little-endian\n        listen CPU.IN[0..3]\n        listen M.IN[0..3]\n    }\n\n    mailbox { base 4000  sockets G, CPU, M }\n}",
+  "chips": {},
+  "resources": {
+    "sockets": 3,
+    "wires": 1,
+    "buses": 1,
+    "netBits": 14,
+    "mailboxSockets": 3,
+    "programWords": 77,
+    "totalRate": 88,
+    "maxRate": 32
+  },
+  "lint": [],
+  "lineage": {
+    "parent": null,
+    "note": "Fork lineage — the board this one was edited from. Recorded outside the content hash."
+  },
+  "integrity": {
+    "algorithm": "gsic-sha256-v1",
+    "payloadHash": "9e5dab9709cfb65b356fbeb97681dc7202c300ed96e16eec1a86ae5469ec4b34",
+    "artifactId": "PIPELINE-1@9e5dab97"
+  }
+}

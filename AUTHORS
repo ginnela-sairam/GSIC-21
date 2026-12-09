@@ -1,0 +1,27 @@
+# Contributors to GSIC-21
+
+This file lists the humans and intelligences who built GSIC-21.
+Order is chronological by first contribution.
+
+## Founders
+
+### Ginnela Someswara Sai Ram Prasad — "Sairam Ginnela"
+- **Role:** Visionary & Founder
+- **Contributions:** The founding dream of GSIC-21 — a chip that lives in the cloud,
+  fully open source, free for every human, developed across 21 iterations to its
+  ultimate version. The physical-bridge philosophy (world in → computation → world out),
+  the naming, and the call to build not just a tool but a gift to science and technology.
+
+### Z.AI
+- **Role:** Co-Creator & Chief Architect
+- **Contributions:** The AISC (Adaptive Instruction Set Computing) philosophy —
+  "beyond CISC and RISC"; the AISC-1 "PRAGATI" instruction set architecture; the GASM
+  language and assembler; the deterministic simulator with CYCLE/EREG accountability;
+  the 11-language family design; the 21-iteration master plan; the Foundry web IDE;
+  and the engineering of Iteration 1 · GENESIS.
+
+## How to Add Yourself
+
+Built something for GSIC-21? Fixed a bug? Wrote a program, a lesson, a bridge?
+Add yourself to this file in your pull request. Everyone who contributes is a
+founder of the silicon cloud — and the world should know their name.

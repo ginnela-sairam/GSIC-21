@@ -1,0 +1,26 @@
+{
+  "format": "GSIC-SYSTEM-1",
+  "id": "mcu-class",
+  "name": "MCU-Class Microcontroller",
+  "compatibility": "Embedded MCU class",
+  "desc": "The embedded archetype: one efficiency core, a small unified SRAM, no accelerator. The class that runs the physical world — and the class the Physical Bridge (Iteration 6) will speak to first.",
+  "process": "CLOUD-180",
+  "cores": [
+    {
+      "name": "E0",
+      "kind": "E",
+      "ipc": 1,
+      "energyScale": 0.6
+    }
+  ],
+  "memory": {
+    "words": 256
+  },
+  "fabric": null,
+  "sharedBase": 16112,
+  "notes": [
+    "Clean-room educational model: public microarchitecture concepts only — no proprietary RTL, microcode, or ISA encodings.",
+    "The teaching machine: interrupts, GPIO, UART — one core, full determinism.",
+    "No fabric: an honest MCU. The physical world does not need a GPU."
+  ]
+}

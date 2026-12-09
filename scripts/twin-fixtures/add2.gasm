@@ -1,0 +1,37 @@
+; ============================================================
+;  GSIC-21 · ADD TWO NUMBERS
+;  1975 + 2021 -> MEM[512], printed to the UART console.
+; ============================================================
+.org 0
+  LDI  R1, 1975
+  LDI  R2, 2021
+  ADD  R3, R1, R2       ; the sum
+  LDI  R4, 512
+  ST   [R4, 0], R3      ; MEM[512] = sum
+  MOV  R1, R3
+  CALL print_dec
+  LDI  R7, 10           ; newline
+  TXP  R7
+  HALT 0
+
+; ---- print_dec : writes R1 (unsigned) to the UART console ----
+; clobbers R2, R3, R5
+print_dec:
+  LDI  R5, 10           ; divisor
+  LDI  R2, 0            ; digit count
+pd_loop:
+  MOD  R3, R1, R5       ; next digit
+  PSH  R3
+  ADDI R2, R2, 1
+  DIV  R1, R1, R5
+  JNZ  pd_loop
+pd_out:
+  CMPI R2, 0            ; more digits on the stack?
+  JZ   pd_done
+  POP  R3
+  ADDI R3, R3, 48       ; '0'
+  TXP  R3
+  DEC  R2
+  JMP  pd_out
+pd_done:
+  RET

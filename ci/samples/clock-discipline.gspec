@@ -1,0 +1,23 @@
+# ============================================================
+#  CLOCK DISCIPLINE — the determinism contract.
+#  CYCLE and EREG are architectural registers; the program
+#  proves its own timing. 202 elapsed cycles, frozen.
+# ============================================================
+gspec CLOCK-DISCIPLINE/1.0
+by "Timing Authority"
+program "cycles"
+chip pragati
+
+require DETERMINISM "the loop always costs 202 cycles"
+    uart emits "202"
+    exit == 0
+    state == halted
+end
+
+require ACCOUNTING "and the ledger is honest"
+    cycles <= 500
+    energy <= 600 nJ
+    reg R4 == 202
+    reg R2 == 0
+end
+

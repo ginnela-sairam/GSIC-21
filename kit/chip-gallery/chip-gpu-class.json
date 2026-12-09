@@ -1,0 +1,281 @@
+{
+  "format": "GSIC-UBR-1",
+  "id": "gpu-class",
+  "name": "SIMT-Class Many-Lane Part",
+  "compatibility": "SIMT many-lane archetype (clean-room)",
+  "desc": "The many-lane archetype a GPU is built from: thirty-two thin lanes at a frugal energy class, a wide banked memory and a wide interconnect — modelled honestly as 32 scalar AISC-1 cores, because GSIC-21 ships no proprietary ISA. Parallel work spreads; the answer never changes.",
+  "process": "CLOUD-180-SIMT",
+  "map": "UBR-1",
+  "blocks": [
+    {
+      "id": "lane0",
+      "kind": "core",
+      "label": "LANE0",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane1",
+      "kind": "core",
+      "label": "LANE1",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane2",
+      "kind": "core",
+      "label": "LANE2",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane3",
+      "kind": "core",
+      "label": "LANE3",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane4",
+      "kind": "core",
+      "label": "LANE4",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane5",
+      "kind": "core",
+      "label": "LANE5",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane6",
+      "kind": "core",
+      "label": "LANE6",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane7",
+      "kind": "core",
+      "label": "LANE7",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane8",
+      "kind": "core",
+      "label": "LANE8",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane9",
+      "kind": "core",
+      "label": "LANE9",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane10",
+      "kind": "core",
+      "label": "LANE10",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane11",
+      "kind": "core",
+      "label": "LANE11",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane12",
+      "kind": "core",
+      "label": "LANE12",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane13",
+      "kind": "core",
+      "label": "LANE13",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane14",
+      "kind": "core",
+      "label": "LANE14",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane15",
+      "kind": "core",
+      "label": "LANE15",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane16",
+      "kind": "core",
+      "label": "LANE16",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane17",
+      "kind": "core",
+      "label": "LANE17",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane18",
+      "kind": "core",
+      "label": "LANE18",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane19",
+      "kind": "core",
+      "label": "LANE19",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane20",
+      "kind": "core",
+      "label": "LANE20",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane21",
+      "kind": "core",
+      "label": "LANE21",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane22",
+      "kind": "core",
+      "label": "LANE22",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane23",
+      "kind": "core",
+      "label": "LANE23",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane24",
+      "kind": "core",
+      "label": "LANE24",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane25",
+      "kind": "core",
+      "label": "LANE25",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane26",
+      "kind": "core",
+      "label": "LANE26",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane27",
+      "kind": "core",
+      "label": "LANE27",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane28",
+      "kind": "core",
+      "label": "LANE28",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane29",
+      "kind": "core",
+      "label": "LANE29",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane30",
+      "kind": "core",
+      "label": "LANE30",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    },
+    {
+      "id": "lane31",
+      "kind": "core",
+      "label": "LANE31",
+      "clock": 1,
+      "energyScale": 0.25,
+      "role": "L"
+    }
+  ],
+  "links": [],
+  "shared": {
+    "words": 4096,
+    "banks": 16
+  },
+  "interconnect": {
+    "latency": 2,
+    "bandwidth": 32
+  },
+  "notes": [
+    "Clean-room educational model of a public design archetype — no proprietary RTL, microcode or ISA encodings.",
+    "32 thin lanes, 16 banks, 32-word interconnect: the public SIMT archetype as scalar cores.",
+    "No TEJAS fabric — this class IS the thing the fabric ended."
+  ]
+}

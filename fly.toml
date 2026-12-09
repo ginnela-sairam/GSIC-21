@@ -1,0 +1,22 @@
+app = "gsic21-cloud-chip-os"
+primary_region = "iad"
+
+[build]
+  dockerfile = "services/cloud-node/Dockerfile"
+
+[env]
+  RUST_LOG = "info"
+  DATABASE_URL = "sqlite:///data/gsic-cloud-os.sqlite?mode=rwc"
+  S3_BUCKET = "gsic-cloud-artifacts"
+
+[[mounts]]
+  source = "gsic_cloud_data"
+  destination = "/data"
+  initial_size = "10gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 1

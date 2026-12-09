@@ -1,0 +1,57 @@
+{
+  "schema": "GSIC-CLASSROOM-MANIFEST-v3.0",
+  "version": "3.0.0",
+  "license": {
+    "curriculum": "CC-BY-SA-4.0",
+    "software": "Apache-2.0",
+    "hardwareRtl": "CERN-OHL-S-2.0"
+  },
+  "autograderCommand": "bun academy-pack/grade.ts",
+  "conformanceCommand": "bun scripts/gconf.ts",
+  "totalCourses": 3,
+  "totalLabs": 18,
+  "courses": [
+    {
+      "id": "silicon-101",
+      "code": "SILICON-101",
+      "title": "Foundations of Silicon",
+      "transcriptHash": "5a44580e306a6754772ecd4879bf0e49b9395b616b9f6814394508caa608b21e",
+      "labs": [
+        { "id": "s101-l1-lab", "lessonId": "s101-l1", "title": "Speak your first exit code", "kind": "gasm", "labHash": "5b09501f65081b50572d8d964211c9c000463602866cb6d583e61bd4985cd4a5" },
+        { "id": "s101-l2-lab", "lessonId": "s101-l2", "title": "Sum 1..10 into memory", "kind": "gasm", "labHash": "9a1c2aadb34d8b3741a34eedaca735d6dbc9ea500532563cedf2c7aa75472d2e" },
+        { "id": "s101-l3-lab", "lessonId": "s101-l3", "title": "Squares into an array", "kind": "gasm", "labHash": "018ec0c1badc40aa8a5dc0b28158edb6fa8ffb030c4741cbce5003c2245d90f9" },
+        { "id": "s101-l4-lab", "lessonId": "s101-l4", "title": "Find the maximum", "kind": "gasm", "labHash": "b117c9004430863e0019a1ce00bd3f8e46c15ca3f7240c29655e74fb3cbec299" },
+        { "id": "s101-l5-lab", "lessonId": "s101-l5", "title": "Drive the output bank", "kind": "gasm", "labHash": "0593c1800438a948940e3175162693784f47ed7833df03004ce8bcc479be467e" },
+        { "id": "s101-l6-lab", "lessonId": "s101-l6", "title": "Say GSIC-21!", "kind": "gasm", "labHash": "6b72f8b100a8298bd1ca722d6caf258030987f41b713f0f0e2cbaafca9925633" }
+      ]
+    },
+    {
+      "id": "chipmaker-201",
+      "code": "CHIPMAKER-201",
+      "title": "Systems & Custom Extensions",
+      "transcriptHash": "a64de825204d9fb4fb765e0c6738136888a3cc276aaced7f8f6a2f0196f28764",
+      "labs": [
+        { "id": "c201-l1-lab", "lessonId": "c201-l1", "title": "Compile CLASSROOM-1", "kind": "gsl", "labHash": "914cbdc4cb0cf2757cdb8f52aea9fd7b501c0ca08dc86e13d914ba660d91b037" },
+        { "id": "c201-l2-lab", "lessonId": "c201-l2", "title": "DOUBLE, proven", "kind": "gsl", "labHash": "4c1059598b1bc9f0cf8f2a9ee714381cdcc2f9a5a1795d162dd9de0f883cab4d" },
+        { "id": "c201-l3-lab", "lessonId": "c201-l3", "title": "Voice SPOKEN-1", "kind": "gvox", "labHash": "cc55198aa611091c60362d3317b983615dce677a59e0dcf99b78b8b9bafdb99a" },
+        { "id": "c201-l4-lab", "lessonId": "c201-l4", "title": "Fix the lying vector", "kind": "gsl", "labHash": "ddac66f2bb4e01483c070c7ab78ed160c69f3288325cc76877dc4c73ebcf0af4" },
+        { "id": "c201-l5-lab", "lessonId": "c201-l5", "title": "Wait fifty cycles, honestly", "kind": "gasm", "labHash": "cb676c709acd9c2bde9da5ad7ccd1d6c412f8b670aaf4754eb32c65a7d9d858d" },
+        { "id": "c201-l6-lab", "lessonId": "c201-l6", "title": "Count what you do", "kind": "gvox", "labHash": "bc45953c8f3c0dd240ad9df9a7f6f2d635355dc735225fddcc7adfd2dd941c03" }
+      ]
+    },
+    {
+      "id": "cloudsilicon-301",
+      "code": "CLOUDSILICON-301",
+      "title": "Spoken & Autonomous Silicon",
+      "transcriptHash": "be465c7f6a8388f8ac469a0fbd3900027c3f69fca0f1d03c620fbcf1b1e848c6",
+      "labs": [
+        { "id": "c301-l1-lab", "lessonId": "c301-l1", "title": "Recursive fib(10), on real silicon", "kind": "gscript", "labHash": "f5b12b2f6ebcc1cf84649854f8a6ed0d418c69528cae7064ecf5be82cca14ed3" },
+        { "id": "c301-l2-lab", "lessonId": "c301-l2", "title": "Primes under thirty", "kind": "gscript", "labHash": "4a9b23bd793667fa462cb0d91cc45cb1ecc03b497506c2fd2877a978265abecc" },
+        { "id": "c301-l3-lab", "lessonId": "c301-l3", "title": "The thirty-cycle loop", "kind": "gasm", "labHash": "06d24a9c2ebe0ff3de19fe1dde2a8eb79c2764d72adebf5b32ea63a81d49cf7b" },
+        { "id": "c301-l4-lab", "lessonId": "c301-l4", "title": "The first random number", "kind": "gasm", "labHash": "f87186790f557c6ee0006e52c1f7d0704dfeb0417024c573d413324b6e31be54" },
+        { "id": "c301-l5-lab", "lessonId": "c301-l5", "title": "Fold the message", "kind": "gasm", "labHash": "af6354074d92ee79cd59801bb8bf2e3a896fc7fe7945bf6b651276773a27f78d" },
+        { "id": "c301-l6-lab", "lessonId": "c301-l6", "title": "Speak GRADUATE-1", "kind": "gvox", "labHash": "5ba03d8c7812b740ecdf4bef1719220f67d7646db7da93c144e3cbe9c500535c" }
+      ]
+    }
+  ]
+}

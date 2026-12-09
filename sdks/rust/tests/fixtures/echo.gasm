@@ -1,0 +1,10 @@
+; ============================================================
+;  GSIC-21 · UART ECHO — the chip listens and answers
+;  Polls the RX stream; every received byte is echoed on TX.
+; ============================================================
+.org 0
+loop:
+  RXP  R1               ; try to receive one byte
+  JZ   loop             ; Z=1 -> stream empty, poll again
+  TXP  R1               ; echo it back
+  JMP  loop

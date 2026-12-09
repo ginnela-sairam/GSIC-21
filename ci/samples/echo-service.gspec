@@ -1,0 +1,23 @@
+# ============================================================
+#  ECHO SERVICE — the contract feeds the world in.
+#  The gate injects "GSIC" on RX before running; the chip
+#  must echo it. It never halts — a gateway is a daemon —
+#  so the contract demands echo + no-fault, not exit.
+# ============================================================
+gspec ECHO-SERVICE/1.0
+by "Edge Corp"
+program "echo"
+chip pragati
+
+world {
+    feed "GSIC"
+}
+
+require RESPONSIVE "every world byte comes back"
+    uart emits "GSIC"
+end
+
+require HONEST "a daemon never faults"
+    state != fault
+end
+

@@ -1,0 +1,48 @@
+# ============================================================================
+#  GSIC-21 · Azure Pipelines template (Iteration 19 · INDUSTRY)
+# ============================================================================
+#  Copy into azure-pipelines.yml. Same law, same verdicts, Redmond too.
+# ============================================================================
+trigger:
+  - main
+  - master
+
+pool:
+  vmImage: "ubuntu-latest"
+
+steps:
+  - task: UseNode@1
+    inputs:
+      version: "22.x"
+
+  - script: |
+      curl -fsSL https://bun.sh/install | bash
+      echo "##vso[task.prependpath]$HOME/.bun/bin"
+    displayName: Install bun
+
+  - script: |
+      sudo apt-get update -qq
+      sudo apt-get install -y -qq python3 gcc make
+    displayName: Install the toolchain
+
+  - script: |
+      set -e
+      for suite in test-gsic test-gscript test-gtest test-gpower test-cluster \
+                   test-tejas test-bridge test-gsec test-registry test-synth \
+                   test-fab test-tensor test-net test-gquery test-academy \
+                   test-gspec test-sdk-python test-sdk-c test-sdk-rust test-ci; do
+        echo "===== ${suite} ====="
+        bun "scripts/${suite}.ts" || exit 1
+      done
+    displayName: Verification battery
+
+  - script: |
+      set -e
+      bun scripts/ci-gate.ts --contract ci/samples/add2-acceptance.gspec
+      bun scripts/ci-gate.ts --contract ci/samples/clock-discipline.gspec
+      bun scripts/ci-gate.ts --contract ci/samples/sensor-hub.gspec
+      if bun scripts/ci-gate.ts --contract ci/samples/violation.gspec; then
+        echo "##vso[task.logissue type=error]the violation contract must fail the gate"
+        exit 1
+      fi
+    displayName: GSpec contract gates
