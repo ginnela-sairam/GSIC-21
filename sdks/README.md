@@ -1,11 +1,11 @@
-# GSIC-21 Industry SDKs — Iteration 19 · INDUSTRY
+# GSIC-21 v3.0 Polyglot SDKs (Python · C99 · Rust)
 
 **Same chip. Same determinism. Your language.**
 
-Three official SDKs, one silicon law. The AISC-1 golden Machine — the same
-deterministic core that powers the Foundry, GSP-1 and every proof since
-Iteration 1 — now runs bit-exact in **TypeScript** (the golden model),
-**Python**, **C** and **Rust**:
+Three official zero-dependency SDKs, one silicon law. The AISC-1 golden Machine —
+the same deterministic core that powers GSIC-21 Studio, GSP-1/GSP-2, and every
+conformance proof — now runs bit-exact in **TypeScript** (the golden model in
+`packages/core/`), **Python**, **C99**, and **Rust**:
 
 | SDK | Path | Dependencies | Status |
 |---|---|---|---|

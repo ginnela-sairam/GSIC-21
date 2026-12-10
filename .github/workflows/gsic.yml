@@ -1,5 +1,5 @@
 # ============================================================================
-#  GSIC-21 · Official CI Workflow (Iteration 22/23 Hardened + Strict Zero-Skip)
+#  GSIC-21 v3.0 · Official CI Workflow (Build + Strict Zero-Skip Battery + GSpec)
 # ============================================================================
 name: gsic21
 
@@ -7,28 +7,69 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gsic21-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   battery:
-    name: Verification battery
+    name: Verification battery & web build
     runs-on: ubuntu-latest
     env:
       GSIC_STRICT_CI: "1"
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
-      - name: Install the toolchain
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install native toolchains (Python 3, GCC, Make)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3 gcc make
+          sudo apt-get install -y --no-install-recommends python3 gcc make curl
 
-      - name: Run the full battery (--strict zero-skip)
+      - name: Install JS/TS dependencies
+        run: bun install
+
+      - name: Lint and build GSIC-21 Studio
         run: |
-          for suite in test-p0-regressions test-aisc64 \
+          bun run lint
+          bun run build
+
+      - name: Start GSIC-21 production server for live HTTP E2E suites
+        run: |
+          PORT=3000 HOSTNAME=127.0.0.1 NODE_ENV=production node .next/standalone/server.js >/tmp/gsic-server.log 2>&1 &
+          echo "GSIC_SERVER_PID=$!" >> "$GITHUB_ENV"
+          for i in $(seq 1 60); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://localhost:3000/api/gsp/v1)" = "200" ]; then
+              echo "GSIC-21 server is UP on http://localhost:3000 (HTTP 200)"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::GSIC-21 server failed to start within 60s"
+          cat /tmp/gsic-server.log
+          exit 1
+
+      - name: Run full verification battery (--strict zero-skip)
+        run: |
+          set -uo pipefail
+          for suite in test-p0-regressions test-aisc64 test-hyper-fabric \
+                       test-cloud-chip-os test-device-bridge test-industrial-scale \
+                       test-iter27-silicon-dx test-iter28-global-launch \
+                       check-docs-sync gconf \
                        test-gsic test-gscript test-gtest test-gpower test-cluster \
                        test-tejas test-bridge test-gsec test-rpi-gateway test-registry \
                        test-synth test-fab test-tensor test-net test-gquery \
@@ -36,21 +77,37 @@ jobs:
                        test-sdk-rust test-ci test-standards test-omkar; do
             echo "===== ${suite} ====="
             out=$(bun "scripts/${suite}.ts" 2>&1) || { echo "$out"; echo "::error::battery suite ${suite} FAILED"; exit 1; }
-            echo "$out" | tail -3
-            if echo "$out" | grep -qiE "SKIPPED|\[SKIP\]|skipping suite"; then
+            echo "$out" | tail -4
+            if echo "$out" | grep -qiE "SKIPPED|\[SKIP\]|skipping suite|skipping HTTP e2e|skipped — dev server"; then
+              echo "$out"
               echo "::error::battery suite ${suite} violated strict zero-skip policy"
               exit 1
             fi
           done
+
+      - name: Run University Lab Pack autograder (18 labs)
+        run: bun academy-pack/grade.ts
+
+      - name: Stop GSIC-21 server and clean SDK build artifacts
+        if: always()
+        run: |
+          if [ -n "${GSIC_SERVER_PID:-}" ]; then
+            kill "$GSIC_SERVER_PID" 2>/dev/null || true
+          fi
+          make -C sdks/c clean >/dev/null 2>&1 || true
 
   contracts:
     name: GSpec contract gate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
 
       - name: Gate the shipped sample contracts
         run: |

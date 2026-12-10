@@ -1,6 +1,6 @@
 [package]
 name = "gsic-cloud-node"
-version = "2.5.0"
+version = "3.0.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "GSIC-21 Production Cloud-Chip Runtime Daemon — Axum + Cranelift JIT + wgpu/CUDA + Postgres/SQLite-WAL + S3/R2 + GSP-2 Binary WS/QUIC"

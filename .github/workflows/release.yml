@@ -1,0 +1,86 @@
+# ============================================================================
+#  GSIC-21 · Automated GitHub Tag & Release Workflow
+# ============================================================================
+#  Triggers automatically when a semantic version tag (e.g. v3.0.0) is pushed,
+#  OR manually from GitHub → Actions → "Release GSIC-21" → "Run workflow".
+# ============================================================================
+name: Release GSIC-21
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create and publish (e.g. v3.0.0)"
+        required: true
+        default: "v3.0.0"
+      prerelease:
+        description: "Mark as pre-release"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Verify & Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Run pre-release conformance, docs-sync, and production build gates
+        run: |
+          bun scripts/check-docs-sync.ts
+          bun scripts/gconf.ts
+          bun scripts/test-industrial-scale.ts
+          bun academy-pack/grade.ts
+          bun run lint
+          bun run build
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+            if ! git rev-parse "$TAG" >/dev/null 2>&1; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git tag -a "$TAG" -m "GSIC-21 $TAG"
+              git push origin "$TAG"
+            fi
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          PRERELEASE_FLAG=""
+          if [ "${{ github.event.inputs.prerelease }}" = "true" ]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "GSIC-21 $TAG" --notes-file CHANGELOG.md $PRERELEASE_FLAG
+          else
+            gh release create "$TAG" --title "GSIC-21 $TAG" --notes-file CHANGELOG.md --generate-notes $PRERELEASE_FLAG
+          fi

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GSIC-21 Full Verification Battery (Iteration 22/23 Hardened + --strict Zero-Skip Gate)
+# GSIC-21 v3.0 Full Verification Battery (--strict Zero-Skip Gate)
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -24,7 +24,7 @@ fi
 
 SUITES=(
   test-p0-regressions test-aisc64 test-hyper-fabric test-cloud-chip-os test-device-bridge
-  test-iter27-silicon-dx test-iter28-global-launch check-docs-sync gconf
+  test-industrial-scale test-iter27-silicon-dx test-iter28-global-launch check-docs-sync gconf
   test-gscript test-gtest test-gpower test-cluster test-tejas test-bridge
   test-gsec test-rpi-gateway test-registry test-gsic
   test-synth test-fab test-tensor test-net test-gquery test-academy

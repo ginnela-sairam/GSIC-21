@@ -1,6 +1,6 @@
 {
   "name": "gsic21",
-  "version": "2.7.0",
+  "version": "3.0.0",
   "description": "GSIC-21 CLI (npx gsic21): init, run, deploy, attach-device, twin-proof, assemble, boot64, fork",
   "type": "module",
   "bin": {

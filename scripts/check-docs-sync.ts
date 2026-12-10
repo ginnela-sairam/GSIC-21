@@ -137,6 +137,60 @@ assertSync(
   readme.includes("Apache-2.0") && readme.includes("CERN-OHL-S")
 );
 
+// 4b. Manifest version alignment & real path existence (prevents doc/version drift)
+const rootPkg = JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8")) as { version: string };
+const corePkg = JSON.parse(readFileSync(join(REPO_ROOT, "packages/core/package.json"), "utf8")) as { version: string };
+const cliPkg = JSON.parse(readFileSync(join(REPO_ROOT, "packages/cli/package.json"), "utf8")) as { version: string };
+const engineCargo = readFileSync(join(REPO_ROOT, "crates/gsic-engine/Cargo.toml"), "utf8");
+const nodeCargo = readFileSync(join(REPO_ROOT, "services/cloud-node/Cargo.toml"), "utf8");
+const helmChart = readFileSync(join(REPO_ROOT, "deploy/helm/gsic-cloud-chip/Chart.yaml"), "utf8");
+const sdksReadme = readFileSync(join(REPO_ROOT, "sdks/README.md"), "utf8");
+const firmwareReadme = readFileSync(join(REPO_ROOT, "firmware/README.md"), "utf8");
+
+assertSync(
+  "All manifests align on v3.0.0 (package.json, core, cli, Cargo.toml, Helm Chart)",
+  rootPkg.version === "3.0.0" &&
+    corePkg.version === "3.0.0" &&
+    cliPkg.version === "3.0.0" &&
+    engineCargo.includes('version = "3.0.0"') &&
+    nodeCargo.includes('version = "3.0.0"') &&
+    helmChart.includes("appVersion: \"3.0.0\""),
+  `root=${rootPkg.version}, core=${corePkg.version}, cli=${cliPkg.version}`
+);
+
+const documentedPaths = [
+  "firmware/esp32-gsic-gateway",
+  "firmware/raspberry-pi",
+  "deploy/helm/gsic-cloud-chip",
+  "sdks/python",
+  "sdks/c",
+  "sdks/rust",
+  "sdks/toolchain",
+  "scripts/test-aisc64.ts",
+  "scripts/test-turbo.ts",
+  "scripts/test-hyper-fabric.ts",
+  "scripts/test-device-bridge.ts",
+  "scripts/test-industrial-scale.ts",
+  "scripts/test-iter27-silicon-dx.ts",
+  "scripts/test-iter28-global-launch.ts",
+];
+const missingDocPaths = documentedPaths.filter((p) => !existsSync(join(REPO_ROOT, p)));
+assertSync(
+  "Every firmware, SDK, Helm chart, and test script path in README.md exists on disk",
+  missingDocPaths.length === 0 &&
+    readme.includes("firmware/esp32-gsic-gateway/") &&
+    readme.includes("firmware/raspberry-pi/") &&
+    !readme.includes("firmware/arduino-esp32/") &&
+    !readme.includes("firmware/stm32-hal/") &&
+    !readme.includes("firmware/linux-kmod/"),
+  missingDocPaths.length > 0 ? `missing: ${missingDocPaths.join(", ")}` : "stale firmware path in README.md"
+);
+
+assertSync(
+  "sdks/README.md and firmware/README.md use v3.0 headers (no stale Iteration XX headers)",
+  !sdksReadme.includes("Iteration 19") && !firmwareReadme.includes("Iteration 6")
+);
+
 // 5. PAPER-GSIC21.md & GLOBAL-LAUNCH-KIT.md synchronization
 assertSync(
   "docs/PAPER-GSIC21.md matches live counts and reproducible benchmarks (Sv39, tt_um_gsic21, [57, 64, 89, 100], 22 specs)",
