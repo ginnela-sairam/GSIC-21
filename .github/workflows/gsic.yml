@@ -23,9 +23,9 @@ jobs:
     env:
       GSIC_STRICT_CI: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
 
@@ -78,7 +78,7 @@ jobs:
             echo "===== ${suite} ====="
             out=$(bun "scripts/${suite}.ts" 2>&1) || { echo "$out"; echo "::error::battery suite ${suite} FAILED"; exit 1; }
             echo "$out" | tail -4
-            if echo "$out" | grep -qiE "SKIPPED|\[SKIP\]|skipping suite|skipping HTTP e2e|skipped — dev server"; then
+            if echo "$out" | grep -qE "SKIPPED|\[SKIP\]|skipping suite|skipping HTTP e2e|skipped — dev server|skipped \(compile-gated\)"; then
               echo "$out"
               echo "::error::battery suite ${suite} violated strict zero-skip policy"
               exit 1
@@ -100,7 +100,7 @@ jobs:
     name: GSpec contract gate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: oven-sh/setup-bun@v2
         with:

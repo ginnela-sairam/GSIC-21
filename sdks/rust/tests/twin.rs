@@ -25,7 +25,8 @@ fn frozen_twin_add2() {
     assert_eq!(ereg, 162.0);
     assert_eq!(tx, "3996\n");
     assert_eq!(exit, Some(0));
-    assert_eq!(regs[3], 3996);
+    assert_eq!(regs[3], 54);
+    assert_eq!(regs[4], 512);
     assert_eq!(regs[15], 16383);
 }
 

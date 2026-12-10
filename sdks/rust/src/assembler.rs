@@ -151,6 +151,7 @@ fn parse_operand(tok: &str) -> OpTok {
     OpTok::Bad(tok.to_string())
 }
 
+#[derive(Clone)]
 enum Slot {
     Instr { addr: usize, line: usize, def: &'static InstructionDef, ops: Vec<OpTok> },
     Word { addr: usize, value: u32 },
@@ -371,7 +372,7 @@ pub fn assemble_with_exts(source: &str, exts: &[(&str, u8)]) -> Result<AsmResult
     // pass 2: encode
     let mut image: Vec<u32> = Vec::new();
     let mut touched: usize = 0;
-    let mut emit = |image: &mut Vec<u32>, a: usize, w: u32, touched: &mut usize| {
+    let emit = |image: &mut Vec<u32>, a: usize, w: u32, touched: &mut usize| {
         let idx = a - entry_addr;
         while image.len() <= idx {
             image.push(0);
@@ -479,17 +480,41 @@ fn unescape(s: &str) -> String {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn encode(
+fn parse_imm<F>(
+    op: &OpTok,
+    line: usize,
+    resolve: &mut F,
+    addr: &mut usize,
+    slots: &mut Vec<Slot>,
+    strings: &mut HashMap<String, usize>,
+    errors: &mut Vec<AsmError>,
+) -> Option<u32>
+where
+    F: FnMut(&OpTok, usize, &mut usize, &mut Vec<Slot>, &mut HashMap<String, usize>, &mut Vec<AsmError>) -> Option<i64>,
+{
+    let v = resolve(op, line, addr, slots, strings, errors)?;
+    if !(-32768..=65535).contains(&v) {
+        errors.push(AsmError { line, message: "Immediate out of 16-bit range (-32768..65535). Use LDI + LDIH.".into() });
+        return None;
+    }
+    Some((v as u16) as u32)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn encode<F>(
     def: &'static InstructionDef,
     ops: &[OpTok],
     line: usize,
-    resolve: &mut dyn FnMut(&OpTok, usize, &mut usize, &mut Vec<Slot>, &mut HashMap<String, usize>, &mut Vec<AsmError>) -> Option<i64>,
+    resolve: &mut F,
     addr: &mut usize,
     slots: &mut Vec<Slot>,
     strings: &mut HashMap<String, usize>,
     errors: &mut Vec<AsmError>,
     ext_map: &HashMap<&str, u8>,
-) -> Option<u32> {
+) -> Option<u32>
+where
+    F: FnMut(&OpTok, usize, &mut usize, &mut Vec<Slot>, &mut HashMap<String, usize>, &mut Vec<AsmError>) -> Option<i64>,
+{
     let base = (def.opcode as u32) << 24;
     let mut rd = 0usize;
     let mut rs = 0usize;
@@ -504,16 +529,6 @@ fn encode(
                 0
             }
         }
-    };
-    let imm_of = |op: &OpTok,
-                  resolve: &mut dyn FnMut(&OpTok, usize, &mut usize, &mut Vec<Slot>, &mut HashMap<String, usize>, &mut Vec<AsmError>) -> Option<i64>,
-                  addr: &mut usize, slots: &mut Vec<Slot>, strings: &mut HashMap<String, usize>, errors: &mut Vec<AsmError>| -> Option<u32> {
-        let v = resolve(op, line, addr, slots, strings, errors)?;
-        if !(-32768..=65535).contains(&v) {
-            errors.push(AsmError { line, message: "Immediate out of 16-bit range (-32768..65535). Use LDI + LDIH.".into() });
-            return None;
-        }
-        Some((v as u16) as u32)
     };
 
     match def.format {
@@ -532,11 +547,11 @@ fn encode(
         Format::I => {
             if def.mnemonic == "ST" {
                 rs = reg_of(&ops[0], errors);
-                imm = imm_of(&ops[1], resolve, addr, slots, strings, errors)?;
+                imm = parse_imm(&ops[1], line, resolve, addr, slots, strings, errors)?;
                 rd = reg_of(&ops[2], errors); // source register lives in the rd field
             } else if def.mnemonic == "CMPI" {
                 rs = reg_of(&ops[0], errors);
-                imm = imm_of(&ops[1], resolve, addr, slots, strings, errors)?;
+                imm = parse_imm(&ops[1], line, resolve, addr, slots, strings, errors)?;
             } else if def.roles.len() == 2 && def.roles[1] == Role::Pin {
                 if def.roles[0] == Role::Rd {
                     rd = reg_of(&ops[0], errors);
@@ -551,13 +566,13 @@ fn encode(
                 imm = v as u32;
             } else if def.roles.len() == 2 && def.roles[1] == Role::Imm {
                 rd = reg_of(&ops[0], errors);
-                imm = imm_of(&ops[1], resolve, addr, slots, strings, errors)?;
+                imm = parse_imm(&ops[1], line, resolve, addr, slots, strings, errors)?;
             } else if def.roles.len() == 1 {
-                imm = imm_of(&ops[0], resolve, addr, slots, strings, errors)?;
+                imm = parse_imm(&ops[0], line, resolve, addr, slots, strings, errors)?;
             } else {
                 rd = reg_of(&ops[0], errors);
                 rs = reg_of(&ops[1], errors);
-                imm = imm_of(&ops[2], resolve, addr, slots, strings, errors)?;
+                imm = parse_imm(&ops[2], line, resolve, addr, slots, strings, errors)?;
             }
             Some(base | ((rd as u32) << 20) | ((rs as u32) << 16) | imm)
         }
@@ -593,5 +608,63 @@ fn encode(
             Some(base | (x << 20) | ((rd as u32) << 16) | ((rs as u32) << 12) | ((rt as u32) << 8))
         }
         Format::S => Some(base),
+    }
+}
+
+/// Disassemble a single 32-bit AISC-1 machine word into canonical GASM syntax.
+pub fn disassemble_word(word: u32) -> String {
+    let opcode = (word >> 24) as u8;
+    let Some(def) = isa::by_opcode(opcode) else {
+        return format!(".word 0x{word:08x}");
+    };
+    let rd = (word >> 20) & 0xF;
+    let rs = (word >> 16) & 0xF;
+    let rt = (word >> 12) & 0xF;
+    let imm_u = word & 0xFFFF;
+    let imm_s = imm_u as i16 as i32;
+    match def.format {
+        Format::S => def.mnemonic.to_string(),
+        Format::B => format!("{} 0x{:04x}", def.mnemonic, imm_u),
+        Format::X => {
+            let x = (word >> 20) & 0xF;
+            let xrd = (word >> 16) & 0xF;
+            let xrs = (word >> 12) & 0xF;
+            let xrt = (word >> 8) & 0xF;
+            format!("{} {}, R{}, R{}, R{}", def.mnemonic, x, xrd, xrs, xrt)
+        }
+        Format::R => {
+            let mut parts: Vec<String> = Vec::new();
+            for role in def.roles {
+                match role {
+                    Role::Rd => parts.push(format!("R{rd}")),
+                    Role::Rs => parts.push(format!("R{rs}")),
+                    Role::Rt => parts.push(format!("R{rt}")),
+                    _ => {}
+                }
+            }
+            if parts.is_empty() {
+                def.mnemonic.to_string()
+            } else {
+                format!("{} {}", def.mnemonic, parts.join(", "))
+            }
+        }
+        Format::I => {
+            if def.mnemonic == "ST" {
+                format!("ST [R{rs}, {imm_s}], R{rd}")
+            } else if def.mnemonic == "LD" {
+                format!("LD R{rd}, [R{rs}, {imm_s}]")
+            } else if def.mnemonic == "CMPI" {
+                format!("CMPI R{rs}, {imm_s}")
+            } else if def.roles.len() == 2 && def.roles[1] == Role::Pin {
+                let r = if def.roles[0] == Role::Rd { rd } else { rs };
+                format!("{} R{}, {}", def.mnemonic, r, imm_u & 31)
+            } else if def.roles.len() == 2 && def.roles[1] == Role::Imm {
+                format!("{} R{}, {}", def.mnemonic, rd, imm_s)
+            } else if def.roles.len() == 1 {
+                format!("{} {}", def.mnemonic, imm_u)
+            } else {
+                format!("{} R{}, R{}, {}", def.mnemonic, rd, rs, imm_s)
+            }
+        }
     }
 }

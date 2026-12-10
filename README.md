@@ -1,6 +1,6 @@
 # GSIC-21 v3.0 — The Open 64-Bit & 32-Bit Cloud-Chip Architecture (`RV64GC-X` · `AISC-1` · `OMKAR-X`)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsairam-ginnela%2Fgsic-21)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fginnela-sairam%2FGSIC-21)
 ![License: Apache-2.0 + CERN-OHL-S-2.0](https://img.shields.io/badge/License-Apache--2.0%20%2F%20CERN--OHL--S--2.0-10b981)
 ![Conformance: GCONF-3.0 20/20](https://img.shields.io/badge/GCONF--3.0-20%2F20%20CONFORMANT-059669)
 ![Specs: 22 Ratified](https://img.shields.io/badge/Specs-22%20Ratified-3b82f6)
@@ -14,17 +14,17 @@ Define a custom 64-bit (`RV64GC-X` / `AISC-64`) or 32-bit (`AISC-1`) processor w
 ## ⚡ 60-Second Hero Quickstart
 
 ### 1. Deploy Studio to Vercel or Run Locally
-Click the **[Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsairam-ginnela%2Fgsic-21)** button above, or launch the 4-workspace Web Studio locally:
+Click the **[Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fginnela-sairam%2FGSIC-21)** button above, or launch the 4-workspace Web Studio locally:
 
 ```bash
-git clone https://github.com/sairam-ginnela/gsic-21.git
-cd gsic-21 && bun install
+git clone https://github.com/ginnela-sairam/GSIC-21.git
+cd GSIC-21 && bun install
 bun run dev
 ```
 
 ### 2. Launch a Production Cloud-Chip Runtime Node (`docker run`)
 ```bash
-docker run -d --name gsic-cloud-node -p 4000:4000 -v gsic-data:/data ghcr.io/sairam-ginnela/gsic-cloud-node:3.0
+docker run -d --name gsic-cloud-node -p 4000:4000 -v gsic-data:/data ghcr.io/ginnela-sairam/gsic-cloud-node:3.0
 ```
 
 ### 3. Scaffold, Test & Publish a Cloud Chip with the `npx gsic21` CLI
