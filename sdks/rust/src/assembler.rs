@@ -318,9 +318,10 @@ pub fn assemble_with_exts(source: &str, exts: &[(&str, u8)]) -> Result<AsmResult
                         while bytes.len() % 4 != 0 {
                             bytes.push(0);
                         }
+                        let words = bytes.len() / 4;
                         strings.insert(format!("__str:{}", q), addr);
                         slots.push(Slot::Str { addr, bytes });
-                        addr += bytes.len() / 4;
+                        addr += words;
                     }
                     None => errors.push(AsmError { line: line_no, message: ".string needs a double-quoted string.".into() }),
                 }
@@ -397,10 +398,11 @@ pub fn assemble_with_exts(source: &str, exts: &[(&str, u8)]) -> Result<AsmResult
                 while bytes.len() % 4 != 0 {
                     bytes.push(0);
                 }
+                let words = bytes.len() / 4;
                 let a = *addr_ptr;
                 strings.insert(key, a);
                 slots.push(Slot::Str { addr: a, bytes });
-                *addr_ptr += bytes.len() / 4;
+                *addr_ptr += words;
                 Some(a as i64)
             }
             OpTok::Ident(id) => {
@@ -519,7 +521,7 @@ where
     let mut rd = 0usize;
     let mut rs = 0usize;
     let mut rt = 0usize;
-    let mut imm: u32 = 0;
+    let imm: u32;
 
     let reg_of = |op: &OpTok, errors: &mut Vec<AsmError>| -> usize {
         match op {
