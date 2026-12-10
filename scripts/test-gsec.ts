@@ -13,7 +13,7 @@
  *    H. Auto-policy — least privilege, generated and verified
  *    I. Samples — the showcase policies, end to end
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

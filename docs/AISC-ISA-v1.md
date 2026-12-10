@@ -2,7 +2,7 @@
 
 **Project:** GSIC-21 — Global System of Integrated Circuits, 21st Century
 **Status:** Frozen base (Iteration 1 · GENESIS)
-**Authors:** Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+**Authors:** Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 **License:** Apache-2.0
 
 > **Canonical implementation:** `src/lib/gsic/isa-spec.ts` is the single source of

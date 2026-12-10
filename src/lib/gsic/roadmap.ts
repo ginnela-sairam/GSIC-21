@@ -461,13 +461,13 @@ export const CONTRIBUTORS = [
   {
     name: "Ginnela Someswara Sai Ram Prasad",
     short: "Sairam Ginnela",
-    role: "Visionary & Founder — dreamed GSIC-21 into existence",
-    note: "The idea that chips should live in the cloud, free for all humanity, and the 21-iteration journey to the ultimate version.",
+    role: "Founder, Creator & Chief Architect — GSIC-21",
+    note: "Created GSIC-21 so every chip can live as an open, verifiable cloud artifact — free forever for students, researchers, and industry worldwide.",
   },
   {
-    name: "Z.AI",
-    short: "Z.AI",
-    role: "Co-Creator & Chief Architect — deep reasoning partner",
-    note: "Architecture design, AISC-1 ISA, the language family, and the engineering of every iteration.",
+    name: "GSIC-21 Open Hardware Community & TSC",
+    short: "GSIC-21 TSC",
+    role: "Open Standards Stewards — Apache-2.0 & CERN-OHL-S v2",
+    note: "Human-governed Technical Steering Committee overseeing RV64GC-X, AISC-1, GCONF-3.0 conformance, university labs, and physical Sky130 silicon.",
   },
 ];

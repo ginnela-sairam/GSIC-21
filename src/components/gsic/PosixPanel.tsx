@@ -36,7 +36,7 @@ export function PosixPanel() {
           <div className="flex items-center gap-2">
             <FileCode2 className="h-4 w-4 text-teal-400" />
             <span className="font-bold tracking-wider text-teal-300">
-              ITERATION 27 · POSIX — C99 SYSTEMS COMPILER (LANGUAGE #12) &amp; GVFS-1 FILE SYSTEM
+              POSIX — C99 SYSTEMS COMPILER (LANGUAGE #12) &amp; GVFS-1 FILE SYSTEM
             </span>
           </div>
           <div className="flex items-center gap-2">

@@ -26,7 +26,7 @@
  *      and exitCode across every showcase program, conformance fixture, and
  *      custom chip — while delivering 5×–30× higher throughput.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

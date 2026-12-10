@@ -9,7 +9,7 @@
  *    GQ-E01  invalid character
  *    GQ-E02  unterminated string literal
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

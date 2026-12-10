@@ -3,7 +3,7 @@
  *  GSIC-21 · GSP-1 Client SDK (Iteration 4 "PROTOCOL")
  * ============================================================================
  *  Project : GSIC-21 — Global System of Integrated Circuits, 21st Century
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  *
  *  One class, every endpoint, zero dependencies. Runs in the browser AND in

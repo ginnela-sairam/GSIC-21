@@ -17,7 +17,7 @@
  *    I. LIVE == PAST — live probe hits are bit-identical to trace playback
  *    J. The seven showcase samples, each answering a real question
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

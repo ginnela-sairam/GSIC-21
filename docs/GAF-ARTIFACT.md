@@ -4,7 +4,7 @@
 repo becomes silicon anyone can trust — without trusting anyone.**
 
 Iteration 3 "FABRIC" · Authors: Ginnela Someswara Sai Ram Prasad (Sairam
-Ginnela) & Z.AI · Apache-2.0
+Ginnela) · Apache-2.0
 
 ---
 
@@ -89,7 +89,7 @@ this).
   "gsa": {
     "format": "GAF-1",
     "tool": "GSIC-21 FABRIC 1.0",
-    "authors": ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "Z.AI"],
+    "authors": ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "gsic.tsc"],
     "license": "Apache-2.0",
     "created": "2026-11-01T00:00:00.000Z"
   },

@@ -46,7 +46,7 @@ export function VishwaPanel() {
           <div className="flex items-center gap-2">
             <Globe2 className="h-4 w-4 text-emerald-400" />
             <span className="font-bold tracking-wider text-emerald-300">
-              ITERATION 28 · VISHWA — EDGE MICRO-VM, LIVE DIE MIGRATION &amp; &lt;gsic-chip&gt; CARTRIDGE
+              VISHWA — EDGE MICRO-VM, LIVE DIE MIGRATION &amp; &lt;gsic-chip&gt; CARTRIDGE
             </span>
           </div>
           <div className="flex items-center gap-2">

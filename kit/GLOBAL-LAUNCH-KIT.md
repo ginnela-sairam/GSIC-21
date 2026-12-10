@@ -107,6 +107,6 @@ build on it, certify against it, fork it. Forks are legal; betrayal is not.
 
 ---
 
-*Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI.
+*Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela).
 Apache-2.0, forever. If the body ever fails, the artifacts remain: they
 prove themselves without us.*

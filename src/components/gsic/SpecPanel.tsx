@@ -13,7 +13,7 @@
  *    · THE SDK CARDS — Python / C / Rust: same chip, same determinism,
  *      one command each
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

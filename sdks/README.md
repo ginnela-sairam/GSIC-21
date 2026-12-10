@@ -72,4 +72,4 @@ GSL-defined extensions (ARYABHATA-G1, GAGAN-C1, MANAS-T1, …) execute in
 the Foundry or server-side over GSP-1 — the Python SDK ships a
 dependency-free `GspClient` for exactly that.
 
-Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI · Apache-2.0
+Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) · Apache-2.0

@@ -14,7 +14,7 @@
 # ============================================================================
 name: "gsic-verify"
 description: "Gate a GSIC-21 chip against its GSpec requirements contract — the requirements are the law, measured on the deterministic golden machine."
-author: "GSIC-21 Community (Sairam Ginnela & Z.AI)"
+author: "GSIC-21 Community (Sairam Ginnela)"
 
 inputs:
   contracts:

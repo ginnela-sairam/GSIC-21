@@ -131,7 +131,7 @@ tamper-evident identity. The community Registry (Iteration 12) grows directly
 from this convention.
 
 Fabricated by **GSIC-21 FABRIC 1.0** · GAF-1 · gsic-sha256-v1
-· Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI · Apache-2.0
+· Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) · Apache-2.0
 `;
 
 writeFileSync(join(repoDir, "README.md"), readme);

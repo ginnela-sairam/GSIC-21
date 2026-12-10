@@ -7,7 +7,7 @@
  *  Write GFlow · watch the compiler place your kernel onto the PE grid ·
  *  fire the fabric · read the End-Card Benchmarks.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

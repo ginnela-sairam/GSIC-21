@@ -9,7 +9,7 @@
  *  The --json output shape is FROZEN — identical to the Python SDK
  *  (python3 -m gsic21 run --json) and the TypeScript golden model.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

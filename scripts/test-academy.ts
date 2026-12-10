@@ -18,7 +18,7 @@
  *    M. The educator console — classroom codes, student exports, gradebook
  *    N. The six showcase voices — probe expectations, hand-derived
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

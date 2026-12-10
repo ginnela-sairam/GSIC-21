@@ -13,7 +13,7 @@
  *    · THE END-CARD BENCHMARK — the same network on the scalar core vs the
  *      tensor pack vs the block engine: every cycle counted
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

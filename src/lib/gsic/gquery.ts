@@ -36,7 +36,7 @@
  *  Errors GQ-E13 / GQ-E14 are runtime (executor / recorder); the compile
  *  pipeline reports the frozen GQ-E01..GQ-E16 catalog (see the docs).
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

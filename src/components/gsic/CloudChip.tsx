@@ -1019,7 +1019,7 @@ export function CloudChip({
       <p className="flex items-center gap-1.5 font-mono text-[10px] text-zinc-600">
         <Square className="h-3 w-3" aria-hidden />
         GSP-1 v1.0 · Apache-2.0 · Ginnela Someswara Sai Ram Prasad (Sairam
-        Ginnela) &amp; Z.AI · artifacts admitted by proof, sessions proven by
+        Ginnela) &amp; gsic.tsc · artifacts admitted by proof, sessions proven by
         replay.
       </p>
     </div>

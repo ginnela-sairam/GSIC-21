@@ -5,7 +5,7 @@
  *  The AISC-1 golden Machine + GASM assembler in C99, bit-exact with the
  *  TypeScript and Python golden models (CROSS-LANGUAGE TWIN PROOF).
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

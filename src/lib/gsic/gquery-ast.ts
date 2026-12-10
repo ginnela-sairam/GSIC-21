@@ -8,7 +8,7 @@
  *  The AST is the parser's output and the checker's input. It is fully
  *  serializable (plain data) and carries source positions for diagnostics.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

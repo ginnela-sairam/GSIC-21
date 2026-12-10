@@ -2,7 +2,7 @@
 
 ### A Deterministic, Content-Addressed, Cloud-Native Silicon Substrate — Free for All Humanity
 
-**Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI**
+**Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)**
 GSIC-21 v1.0 "OMKAR" · Iteration 21 release · Apache-2.0
 November 2026
 

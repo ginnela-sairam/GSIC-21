@@ -14,7 +14,7 @@
  *    I. Determinism — same profile, same numbers, forever
  *    J. Samples — the showcase profiles, end to end
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

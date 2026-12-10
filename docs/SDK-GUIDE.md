@@ -134,4 +134,4 @@ the Foundry or server-side over GSP-1 — drive them from Python with
 | `bun scripts/test-sdk-rust.ts` | 18 (compile-gated cargo run in CI) |
 | `bun scripts/test-ci.ts` | 36 |
 
-Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI · Apache-2.0
+Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) · Apache-2.0

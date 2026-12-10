@@ -4,7 +4,7 @@
 
 > *Every cycle is a fact. Every fact is queryable.*
 
-Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI · Apache-2.0
+Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) · Apache-2.0
 
 ---
 

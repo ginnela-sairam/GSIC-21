@@ -229,9 +229,9 @@ console.log(`✓ fork    ${forkRes.id} (forkOf ARYABHATA-G1@f1cda8e8, depth ${re
 for (const e of [...reg.entries]) {
   reg = star(reg, e.id, "sairam");
 }
-reg = star(reg, "ARYABHATA-G1@f1cda8e8", "z.ai");
-reg = star(reg, "GAGAN-C1@33e8d994", "z.ai");
-reg = star(reg, "matmul8@" + reg.entries.find((e) => e.kind === "kernel" && e.name === "matmul8")!.id.split("@")[1], "z.ai");
+reg = star(reg, "ARYABHATA-G1@f1cda8e8", "gsic.tsc");
+reg = star(reg, "GAGAN-C1@33e8d994", "gsic.tsc");
+reg = star(reg, "matmul8@" + reg.entries.find((e) => e.kind === "kernel" && e.name === "matmul8")!.id.split("@")[1], "gsic.tsc");
 
 /* ------------------------------------------------------------------------ *
  *  8 · VERIFY + EMIT

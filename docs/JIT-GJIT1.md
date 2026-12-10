@@ -1,7 +1,7 @@
 # GJIT-1 — Deterministic JIT & WebAssembly Binary Translator
 
 **Iteration 22 "TURBO" · Specification #16 (`GJIT-1 v1.0`)**  
-**Authors:** Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI  
+**Authors:** Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)  
 **License:** Apache-2.0 — free forever, for all humanity
 
 ---

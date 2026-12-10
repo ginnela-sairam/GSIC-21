@@ -16,7 +16,7 @@
  *    GQ-E15  too many select / watch expressions (max 6)
  *    GQ-E16  reserved keyword used as an identifier
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

@@ -3,7 +3,7 @@
 #  GSIC-21 · Modern Raspberry Pi / Linux Edge Gateway (Iteration 26 "GBP-2")
 # ============================================================================
 #  Project : GSIC-21 — Global System of Integrated Circuits, 21st Century
-#  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+#  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 #  License : Apache-2.0 (Open source, free for all humanity)
 #
 #  MODERN RASPBERRY PI 4 / 5 (BOOKWORM+) & LINUX EDGE HARDENING:

@@ -45,17 +45,39 @@ export interface CliResult {
 export function runGsic21Cli(args: string[]): CliResult {
   const cmd = args[0] ?? "info";
 
-  if (cmd === "info" || cmd === "--version" || cmd === "-v") {
+  if (cmd === "info" || cmd === "help" || cmd === "--help" || cmd === "-h" || cmd === "--version" || cmd === "-v") {
     return {
       exitCode: 0,
       stdout: [
-        "GSIC-21 Cloud-Chip & Real Silicon CLI v2.7.0 (Apache-2.0)",
-        "Commands      : init · run · deploy · attach-device · twin-proof · assemble · boot64 · fork",
+        "GSIC-21 Cloud-Chip & Real Silicon CLI v3.0.0 (Apache-2.0 / CERN-OHL-S v2)",
+        "Commands      : init · test · run · publish · deploy · attach-device · twin-proof · assemble · boot64 · fork · info",
         "Architectures : AISC-1 (32-bit Deterministic) · AISC-64 (RV64GC-X / Sv39-Sv48 MMU)",
         "Silicon Path  : IEEE 1800 SystemVerilog · TEJAS-2 4x4/8x8 Systolic Array · OpenROAD Sky130 (tt_um_gsic21)",
         "Engines       : Cranelift JIT · WASM Worker · wgpu/CUDA MANAS-X & TEJAS-X · OMKAR-X QUIC",
         "Protocol      : GSP-2 Binary WebSocket / WebTransport & GBP-2 HMAC Hardware Bridge",
       ].join("\n"),
+    };
+  }
+
+  if (cmd === "test") {
+    const compiled = compileGsl(GSL_SOURCE_SYNTH_PROOF_1);
+    const sc = buildSynthChipFromChecked(compiled.checked!).chip!;
+    const die = withProofDie(compiled.chip!, PROOF_DIE_WORDS);
+    const asm = assemble("LDI R1, 1975\nLDI R2, 2021\nADD R3, R1, R2\nHALT 0", die.extNames);
+    const { trace } = goldenOf(die, asm.image, { pinsIn: 0 });
+    const boot = bootLinuxBusyBoxPrimarySoC();
+    const hf = runHyperFabricAcceptanceGate();
+    const ok = trace.halted && trace.regs[3] === 3996 && boot.satpMode === "Sv39" && hf.verifiedTwinProofMatches;
+    return {
+      exitCode: ok ? 0 : 1,
+      stdout: JSON.stringify({
+        ok,
+        command: "test",
+        aisc1TwinProof: trace.halted && trace.regs[3] === 3996,
+        rv64gcxLinuxBoot: boot.satpMode === "Sv39",
+        hyperFabricTwinMatch: hf.verifiedTwinProofMatches,
+        cycles: boot.cycles.toString(),
+      }),
     };
   }
 

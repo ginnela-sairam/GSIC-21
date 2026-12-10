@@ -2,7 +2,7 @@
 
 **GSIC-21 · Language #3 · Iteration 5 "TEJAS"**
 
-Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **Z.AI**
+Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **gsic.tsc**
 License: Apache-2.0 — free for all humanity.
 
 GFlow describes **what flows**; the compiler decides **where on the PE grid it lives**.

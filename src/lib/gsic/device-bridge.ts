@@ -3,7 +3,7 @@
  *  GSIC-21 · ITERATION 26: PRIMARY & SECONDARY DEVICE BRIDGE (GSIC-SPLIT & GBP-2)
  * ============================================================================
  *  Project : GSIC-21 — Global System of Integrated Circuits, 21st Century
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  *
  *  Turns ANY smartphone ($50 entry phone or flagship), tablet, thin-client

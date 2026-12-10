@@ -8,7 +8,7 @@
  *  own profile JSON — inspect the topology, run the whole SoC, and re-prove
  *  determinism at system scale.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

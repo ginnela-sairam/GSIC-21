@@ -40,6 +40,8 @@ import {
   decodeGbp2Binary,
   Gbp2ReplayGuard,
 } from "@/lib/gsic/bridge";
+import { PWAInstallButton } from "@/components/gsic/PWAInstallButton";
+import { WebRtcCloudCanvas } from "@/components/gsic/WebRtcCloudCanvas";
 
 const CHIP_PRESETS = [
   {
@@ -267,6 +269,7 @@ export default function GsicDeviceShellPage() {
           </div>
 
           <div className="flex items-center gap-2">
+            <PWAInstallButton />
             <button
               type="button"
               data-testid="btn-toggle-offline"
@@ -427,7 +430,13 @@ export default function GsicDeviceShellPage() {
           {/* Left 2 Columns: Primary Cloud-OS Mode OR Secondary AI Coprocessor Mode */}
           <div className="lg:col-span-2 space-y-6">
             {mode === "primary-cloud-os" ? (
-              <div className="rounded-xl border border-cyan-800/50 bg-zinc-900/60 p-4 space-y-4">
+              <div className="space-y-4">
+                <WebRtcCloudCanvas
+                  chipName={selectedChip}
+                  online={networkOnline}
+                  onInputEvent={(summary) => toast.info(summary)}
+                />
+                <div className="rounded-xl border border-cyan-800/50 bg-zinc-900/60 p-4 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
                   <div className="flex items-center gap-2">
                     <Monitor className="w-4 h-4 text-cyan-400" />
@@ -538,6 +547,7 @@ export default function GsicDeviceShellPage() {
                     </button>
                   </div>
                 </div>
+              </div>
               </div>
             ) : (
               /* Mode 2: Secondary AI & Sensor Coprocessor Mode (MANAS-X NPU) */

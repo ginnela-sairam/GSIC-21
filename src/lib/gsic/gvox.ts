@@ -41,7 +41,7 @@
  *
  *  Errors (frozen catalog GV-E01..GV-E16) — see GV_ERRORS below.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

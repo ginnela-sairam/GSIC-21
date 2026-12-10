@@ -6,7 +6,7 @@
  *  This module defines the abstract syntax tree produced by the parser and
  *  consumed by the semantic checker and the runtime interpreter.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

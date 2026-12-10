@@ -27,7 +27,7 @@
  *     community silicon ecosystem (the Registry, Iteration 12, grows from
  *     this).
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (free for all humanity)
  * ============================================================================
  */
@@ -47,7 +47,7 @@ export const FABRIC_TOOL = "GSIC-21 FABRIC 1.0";
 export const HASH_ALGORITHM = "gsic-sha256-v1";
 export const GAF_AUTHORS = [
   "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-  "Z.AI",
+  "gsic.tsc",
 ];
 export const GAF_LICENSE = "Apache-2.0";
 

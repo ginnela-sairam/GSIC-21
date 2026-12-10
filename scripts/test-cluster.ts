@@ -15,7 +15,7 @@
  *    G. GSB-1 board artifacts — integrity, admission by proof, sessions
  *    H. Regression — single-socket parity with the plain Foundry machine
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

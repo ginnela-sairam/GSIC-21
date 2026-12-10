@@ -47,7 +47,7 @@ export function SiliconPanel() {
           <div className="flex items-center gap-2">
             <Microchip className="h-4 w-4 text-amber-400" />
             <span className="font-bold tracking-wider text-amber-300">
-              ITERATION 26 · SILICON — PHYSICAL FPGA BITSTREAM &amp; SKY130 ASIC TAPE-OUT ENGINE
+              SILICON — PHYSICAL FPGA BITSTREAM &amp; SKY130 ASIC TAPE-OUT ENGINE
             </span>
           </div>
           <div className="flex items-center gap-2">

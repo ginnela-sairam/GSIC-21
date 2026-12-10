@@ -21,7 +21,7 @@
  *  Exit codes: 0 = every requirement PASSES · 1 = a requirement FAILED ·
  *  2 = the gate could not run (bad contract / missing evidence).
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

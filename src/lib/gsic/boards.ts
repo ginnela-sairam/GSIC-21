@@ -3,7 +3,7 @@
  *  GSIC-21 · Board Templates (Iteration 7 "CLUSTER")
  * ============================================================================
  *  Project : GSIC-21 — Global System of Integrated Circuits, 21st Century
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  *
  *  Three boards, three stories — every pillar of GICP-1 is demonstrated:

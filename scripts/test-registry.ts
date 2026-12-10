@@ -15,7 +15,7 @@
  *    J. The seed genome — 27 entries, the fork, the M3/M5 compatibility
  *    K. HTTP e2e — GET /api/gsp/v1/registry (needs dev server on :3000)
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */
@@ -288,14 +288,14 @@ console.log("\n── D · Fork ────────────────
 
   /* Kernel fork: rename re-declares the kernel. */
   const kreg = publish(fresh(), "kernel", KERNEL, { namespace: "gsic" }).registry;
-  const kf = fork(kreg, "dot8@" + kreg.entries[0].id.split("@")[1], { namespace: "zai", newName: "dot8v2" });
+  const kf = fork(kreg, "dot8@" + kreg.entries[0].id.split("@")[1], { namespace: "gsic", newName: "dot8v2" });
   check("D11 · kernel fork re-declares kernel name",
     (kf.payload as KernelPayload).source.includes("kernel dot8v2"));
   check("D12 · kernel fork admits", kf.admit.ok);
 
   /* Board fork. */
   const breg = publish(fresh(), "board", RING3, { namespace: "gsic" }).registry;
-  const bf = fork(breg, "RING-3@5546eb6f", { namespace: "zai", newName: "RING-4" });
+  const bf = fork(breg, "RING-3@5546eb6f", { namespace: "gsic", newName: "RING-4" });
   check("D13 · board fork rebuilds GSB-1 with new name", (bf.payload as { board: { name: string } }).board.name === "RING-4");
   check("D14 · board fork admits", bf.admit.ok);
 
@@ -315,16 +315,16 @@ console.log("\n── E · Star ────────────────
 
 {
   let reg = publish(fresh(), "chip", ARYABHATA, { namespace: "gsic" }).registry;
-  reg = star(reg, "ARYABHATA-G1@f1cda8e8", "zai");
+  reg = star(reg, "ARYABHATA-G1@f1cda8e8", "gsic");
   reg = star(reg, "ARYABHATA-G1@f1cda8e8", "sairam");
-  check("E1 · stars sorted unique", reg.entries[0].stars.join(",") === "sairam,zai");
+  check("E1 · stars sorted unique", reg.entries[0].stars.join(",") === "gsic,sairam");
   const before = reg.entries[0].stars.length;
-  reg = star(reg, "ARYABHATA-G1@f1cda8e8", "zai");
+  reg = star(reg, "ARYABHATA-G1@f1cda8e8", "gsic");
   check("E2 · re-star is idempotent", reg.entries[0].stars.length === before);
   check("E3 · starring bumps nothing structural (revision is publish-count)",
     reg.gsr.revision === 1);
-  expectGR("E4 · star missing entry → GR-E04", () => star(reg, "NOPE@0", "zai"), "GR-E04");
-  check("E5 · star identity allows dots (z.ai)", (() => { const r = star(reg, "ARYABHATA-G1@f1cda8e8", "z.ai"); return r.entries[0].stars.includes("z.ai"); })());
+  expectGR("E4 · star missing entry → GR-E04", () => star(reg, "NOPE@0", "gsic"), "GR-E04");
+  check("E5 · star identity allows dots (gsic.tsc)", (() => { const r = star(reg, "ARYABHATA-G1@f1cda8e8", "gsic.tsc"); return r.entries[0].stars.includes("gsic.tsc"); })());
 }
 
 /* -------------------------------------------------------------------------- *
@@ -374,7 +374,7 @@ console.log("\n── F · Search ───────────────�
   const b = search(reg, { q: "tejas" }).rows.map((r) => r.id).join("|");
   check("F10 · ranking is deterministic", a === b);
 
-  /* Stars weigh: the 2-star entries (founder + z.ai) outrank everything. */
+  /* Stars weigh: the 2-star entries (founder) outrank everything. */
   const starred = search(reg, { q: "" }).rows.slice(0, 3);
   check("F11 · 2-star entries rank first",
     starred.every((r) => reg.entries.find((e) => e.id === r.id)!.stars.length === 2));
@@ -519,9 +519,9 @@ console.log("\n── J · The seed genome ────────────�
     })());
   check("J5 · founder stars on every gsic entry",
     reg.entries.filter((e) => e.namespace === "gsic").every((e) => e.stars.includes("sairam")));
-  check("J6 · z.ai co-stars the flagship chips + matmul8",
-    reg.entries.find((e) => e.id === "ARYABHATA-G1@f1cda8e8")!.stars.includes("z.ai") &&
-    reg.entries.find((e) => e.id === "GAGAN-C1@33e8d994")!.stars.includes("z.ai"));
+  check("J6 · gsic.tsc co-stars the flagship chips + matmul8",
+    reg.entries.find((e) => e.id === "ARYABHATA-G1@f1cda8e8")!.stars.includes("gsic.tsc") &&
+    reg.entries.find((e) => e.id === "GAGAN-C1@33e8d994")!.stars.includes("gsic.tsc"));
 
   /* The M3/M5 universal compatibility story, searchable. */
   check("J7 · M3-CLASS and M5-CLASS both listed and admitted",

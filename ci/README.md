@@ -73,4 +73,4 @@ bun scripts/ci-gate.ts --contract contracts/*.gspec || exit 1
 printing "9999", under 100 nJ). CI asserts the gate REJECTS it — a gate
 that cannot say NO is not a gate.
 
-Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI · Apache-2.0
+Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) · Apache-2.0

@@ -30,7 +30,7 @@ export function KernelPanel() {
           <div className="flex items-center gap-2">
             <Cpu className="h-4 w-4 text-cyan-400" />
             <span className="font-bold tracking-wider text-cyan-300">
-              ITERATION 23 · KERNEL — PRIVILEGED MPU, TRAP VECTORING &amp; PREEMPTIVE MICROKERNEL
+              KERNEL — PRIVILEGED MPU, TRAP VECTORING &amp; PREEMPTIVE MICROKERNEL
             </span>
           </div>
           <div className="flex items-center gap-2">

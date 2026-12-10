@@ -14,7 +14,7 @@
  *    I. The determinism proof — two passes, identical hashes
  *    J. Samples — the showcase suites, end to end
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

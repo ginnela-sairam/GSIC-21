@@ -42,7 +42,6 @@ yarn-error.log*
 next-env.d.ts
 local-*
 .claude
-.z-ai-config
 *.log
 dev.log
 dev.out.log
@@ -51,4 +50,6 @@ prompt
 
 server.log
 # Skills directory
-/skills/
+/skills/-e 
+# GSIC-21 local durable runtime data
+.gsic-data/

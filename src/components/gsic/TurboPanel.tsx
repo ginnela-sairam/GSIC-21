@@ -142,7 +142,7 @@ export function TurboPanel({
           <div className="flex items-center gap-2">
             <Zap className="h-4 w-4 text-emerald-400" aria-hidden />
             <span className="font-mono text-xs font-bold tracking-wider text-emerald-300">
-              ITERATION 22 · TURBO — DETERMINISTIC JIT &amp; WEBASSEMBLY TRANSLATOR
+              TURBO — DETERMINISTIC JIT &amp; WEBASSEMBLY TRANSLATOR
             </span>
           </div>
           <div className="flex items-center gap-1.5">

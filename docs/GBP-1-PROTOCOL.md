@@ -5,7 +5,7 @@
 *Real sensors feed cloud silicon; cloud silicon answers to real actuators.*
 
 - **Project**: GSIC-21 — Global System of Integrated Circuits, 21st Century
-- **Authors**: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+- **Authors**: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 - **License**: Apache-2.0
 - **Status**: Implemented (reference gateway `src/lib/gsic/bridge.ts` · WebUSB/WebSerial
   transports `src/lib/gsic/webbridge.ts` · ESP32 firmware `firmware/esp32-gsic-gateway/` ·

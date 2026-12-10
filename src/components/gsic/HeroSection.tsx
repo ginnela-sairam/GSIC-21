@@ -1,19 +1,20 @@
 "use client";
 
 /**
- * GSIC-21 · Landing Hero — "The Chip That Lives in the Cloud"
+ * GSIC-21 · Architecture Hero — "The Chip That Lives in the Cloud"
+ * Author: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  */
 
-import { ArrowDown, Boxes, Cpu, GitBranch, Globe2, Infinity as InfinityIcon, Layers, Radio } from "lucide-react";
+import { ArrowDown, Boxes, Cpu, Globe2, Infinity as InfinityIcon, Layers, Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 const STATS = [
   { icon: Layers, value: "60", label: "base instructions" },
-  { icon: Cpu, value: "11", label: "languages alive" },
+  { icon: Cpu, value: "64/32", label: "RV64GC-X + AISC-1" },
   { icon: Boxes, value: "27", label: "genome listings, proven" },
-  { icon: Radio, value: "17", label: "GSP-1 wire endpoints" },
-  { icon: Globe2, value: "21/21", label: "iterations · OMKAR v1.0" },
+  { icon: Radio, value: "20/20", label: "GCONF-3.0 targets" },
+  { icon: Globe2, value: "18", label: "university labs" },
   { icon: InfinityIcon, value: "$0", label: "forever, for everyone" },
 ];
 
@@ -23,7 +24,6 @@ export function HeroSection({ onEnter }: { onEnter: () => void }) {
       aria-label="GSIC-21 introduction"
       className="relative overflow-hidden rounded-xl border border-emerald-500/20 bg-gradient-to-b from-emerald-500/10 via-zinc-950 to-zinc-950"
     >
-      {/* decorative die grid */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
@@ -33,16 +33,16 @@ export function HeroSection({ onEnter }: { onEnter: () => void }) {
           backgroundSize: "44px 44px",
         }}
       />
-      <div className="relative px-6 py-14 sm:px-10 sm:py-20">
+      <div className="relative px-6 py-12 sm:px-10 sm:py-16">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/10 font-mono text-[11px] text-emerald-300">
-            OPEN SOURCE · APACHE-2.0
+            OPEN SOURCE · APACHE-2.0 / CERN-OHL-S
           </Badge>
-          <Badge variant="outline" className="border-orange-500/40 bg-orange-500/10 font-mono text-[11px] text-orange-300">
-            ITERATION 21 · OMKAR — THE ULTIMATE RELEASE v1.0
+          <Badge variant="outline" className="border-cyan-500/40 bg-cyan-500/10 font-mono text-[11px] text-cyan-300">
+            GSIC-21 v3.0 · OPEN CLOUD-CHIP ARCHITECTURE
           </Badge>
           <Badge variant="outline" className="border-border font-mono text-[11px] text-zinc-400">
-            AISC-1 v1.0 “PRAGATI”
+            RV64GC-X + AISC-1 “PRAGATI”
           </Badge>
         </div>
 
@@ -57,10 +57,9 @@ export function HeroSection({ onEnter }: { onEnter: () => void }) {
           For seventy years, every integrated circuit was born soldered to a board —
           expensive to fabricate, slow to change, closed by license. GSIC-21 reimagines the
           chip as a <strong className="text-zinc-200">cloud artifact</strong>: described in open
-          languages, executed as a deterministic virtual die in any browser, extended by its
-          own community through the world&apos;s first <strong className="text-zinc-200">Adaptive
-          Instruction Set</strong> — and bridged back to the physical world through virtual pins
-          and streams. Free forever. For all humanity.
+          languages, executed at native speed in browsers or cloud clusters, extended by its
+          community through an <strong className="text-zinc-200">Adaptive Instruction Set</strong>,
+          streamed to any phone via QR, and synthesized into real Sky130 silicon RTL.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -70,11 +69,11 @@ export function HeroSection({ onEnter }: { onEnter: () => void }) {
             className="gap-2 bg-emerald-500 font-mono text-sm font-bold text-zinc-950 hover:bg-emerald-400"
           >
             <Cpu className="h-4 w-4" aria-hidden />
-            OPEN THE FOUNDRY
+            OPEN THE STUDIO
             <ArrowDown className="h-4 w-4" aria-hidden />
           </Button>
           <p className="font-mono text-[11px] leading-snug text-zinc-500">
-            assemble · run · toggle pins · talk to the chip
+            assemble · run · accelerate · stream to phone
             <br />
             no install · no account · no cost
           </p>
@@ -95,9 +94,10 @@ export function HeroSection({ onEnter }: { onEnter: () => void }) {
           ))}
         </dl>
 
-        <p className="mt-8 font-mono text-[11px] text-zinc-600">
-          A dream by <span className="text-zinc-400">Sairam Ginnela</span> · architected with{" "}
-          <span className="text-zinc-400">Z.AI</span> · built for every human
+        <p className="mt-8 font-mono text-[11px] text-zinc-500">
+          Created by{" "}
+          <span className="text-emerald-400">Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)</span>{" "}
+          · open silicon built for all humanity
         </p>
       </div>
     </section>

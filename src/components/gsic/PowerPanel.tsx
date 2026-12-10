@@ -9,7 +9,7 @@
  *  hot spots, idle loops with priced SLEEP fixes, budgets and the green
  *  certificate.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

@@ -4,11 +4,9 @@
  * ============================================================================
  *  GSIC-21 — Direct 4-Workspace Cloud-Chip Studio (Root `/`)
  * ============================================================================
- *  Iteration 27 ("REAL SILICON & 60-SECOND VIRAL DX"):
- *    · Root `/` opens DIRECTLY into the live 4-Workspace Cloud-Chip Studio
- *      (like Compiler Explorer and Wokwi) with zero marketing scroll wall.
- *    · Architecture overview, ISA reference, roadmap, and vision live at
- *      `/about`.
+ *  Created by Ginnela Someswara Sai Ram Prasad (Sairam Ginnela).
+ *  Root `/` opens directly into the live 4-Workspace Cloud-Chip Studio;
+ *  architecture overview, intro film, ISA reference, and vision live at `/about`.
  * ============================================================================
  */
 
@@ -21,6 +19,7 @@ import {
   STUDIO_WORKSPACES,
   type StudioWorkspaceId,
 } from "@/components/gsic/Foundry";
+import { PWAInstallButton } from "@/components/gsic/PWAInstallButton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ISA_VERSION } from "@/lib/gsic/isa-spec";
@@ -111,7 +110,7 @@ export default function Home() {
               type="button"
               onClick={copyCli}
               title="Copy CLI quickstart command"
-              className="hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 font-mono text-[11px] text-zinc-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-200 lg:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 font-mono text-[11px] text-zinc-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-200 lg:inline-flex xl:hidden 2xl:inline-flex"
             >
               <Terminal className="h-3 w-3 shrink-0 text-emerald-400" aria-hidden />
               npx gsic21 init
@@ -121,6 +120,7 @@ export default function Home() {
                 <Copy className="h-3 w-3 shrink-0 text-zinc-500" aria-hidden />
               )}
             </button>
+            <PWAInstallButton />
             <Button
               asChild
               variant="outline"
@@ -158,13 +158,14 @@ export default function Home() {
       <footer className="mt-auto border-t border-border/60 bg-zinc-950">
         <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-2 px-4 py-3 text-center sm:flex-row sm:px-6 sm:text-left">
           <p className="font-mono text-[11px] text-zinc-500">
-            <span className="text-zinc-300">GSIC-21</span> · Cloud-Native Primary &amp; Secondary
-            Super-SoC Studio · SystemVerilog + Sky130 OpenROAD Ready · Apache-2.0
+            <span className="text-zinc-300">GSIC-21</span> by{" "}
+            <span className="text-emerald-400">Sairam Ginnela</span> · Cloud-Native Primary &amp;
+            Secondary Super-SoC Studio · Apache-2.0
           </p>
-          <div className="flex items-center gap-4 font-mono text-[11px] text-zinc-500">
+          <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-[11px] text-zinc-500">
             <Link href="/about" className="inline-flex items-center gap-1 text-emerald-400 hover:underline">
               <BookOpen className="h-3 w-3" aria-hidden />
-              Architecture, ISA &amp; Roadmap (/about)
+              Architecture, Intro Film &amp; ISA (/about)
             </Link>
             <Link href="/device" className="inline-flex items-center gap-1 text-cyan-400 hover:underline">
               <Smartphone className="h-3 w-3" aria-hidden />

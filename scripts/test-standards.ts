@@ -14,7 +14,7 @@
  *    G. The happy path — propose → review → vote → ratify, deterministically
  *    H. The charter — the public deed of the gift
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

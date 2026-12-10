@@ -3,7 +3,7 @@
  *  GSIC-21 · GFLOW — Language #3 (Iteration 5 "TEJAS")
  * ============================================================================
  *  Project : GSIC-21 — Global System of Integrated Circuits, 21st Century
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  *
  *  GFlow is the dataflow kernel language of the TEJAS fabric. You describe

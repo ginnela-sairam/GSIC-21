@@ -3,7 +3,7 @@
  *  GSIC-21 · GDN-1 — The GSIC Distributed Network (Iteration 16 "NET")
  * ============================================================================
  *  Project : GSIC-21 — Global System of Integrated Circuits, 21st Century
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  *
  *  THE NETWORK BECOMES THE MACHINE.
@@ -2202,7 +2202,7 @@ export function netTwinProof(nw: Network): NetTwinProof {
 
 export const GSN_AUTHORS = [
   "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-  "Z.AI",
+  "gsic.tsc",
   "The GSIC-21 Community",
 ];
 

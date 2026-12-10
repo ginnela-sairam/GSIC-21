@@ -11,7 +11,7 @@
  *  the crate's structure and frozen expectations statically, and runs the
  *  full `cargo test` twin suite when cargo IS present (CI does).
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

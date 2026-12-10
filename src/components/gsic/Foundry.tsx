@@ -123,6 +123,10 @@ const VerifyPanel = dynamic(() => import("./VerifyPanel").then((m) => m.VerifyPa
 const PowerPanel = dynamic(() => import("./PowerPanel").then((m) => m.PowerPanel), { ssr: false });
 const SecPanel = dynamic(() => import("./SecPanel").then((m) => m.SecPanel), { ssr: false });
 const PrimarySoCPanel = dynamic(() => import("./PrimarySoCPanel").then((m) => m.PrimarySoCPanel), { ssr: false });
+const IndustrialScalePanel = dynamic(
+  () => import("./IndustrialScalePanel").then((m) => m.IndustrialScalePanel),
+  { ssr: false }
+);
 
 export type StudioWorkspaceId =
   | "core-os"
@@ -1794,6 +1798,8 @@ export function Foundry({ workspace: controlledWs, onWorkspaceChange }: FoundryP
                       </Link>
                     </Button>
                   </div>
+
+                  <IndustrialScalePanel chipName={machine.chip.name} />
 
                   <CloudChip
                     gasm={source}

@@ -99,4 +99,4 @@ department; scale horizontally — GSP-1 sessions are stateless files.
 
 *The appliance of GSIC-21 is a folder.* Copy it, and the fab is yours.
 
-Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI · Apache-2.0
+Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) · Apache-2.0

@@ -12,7 +12,7 @@
  *    - the error contract (GS-E01.. catalog codes)
  *    - the hard limits of GScript 1.0
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

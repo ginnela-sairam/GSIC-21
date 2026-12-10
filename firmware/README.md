@@ -1,7 +1,7 @@
 # GSIC-21 · Gateway Firmware — The Physical Bridge
 
 **Iteration 6 "BRIDGE"** · Project GSIC-21 — Global System of Integrated Circuits, 21st Century
-Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI · Apache-2.0
+Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) · Apache-2.0
 
 > The moment the virtual touches the real. Real sensors feed cloud silicon;
 > cloud silicon answers to real actuators. **The journal notarizes reality.**

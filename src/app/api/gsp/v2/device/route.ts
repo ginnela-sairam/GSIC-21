@@ -13,12 +13,31 @@ import {
   encodeGbp2Binary,
 } from "@/lib/gsic/bridge";
 
+const MAX_DEVICE_SESSIONS = 128;
 const deviceSessions = new Map<string, GsicSplitDeviceSession>();
+const replayGuards = new Map<string, Gbp2ReplayGuard>();
+
+function getOrCreateReplayGuard(clientKey: string): Gbp2ReplayGuard {
+  let guard = replayGuards.get(clientKey);
+  if (!guard) {
+    if (replayGuards.size >= MAX_DEVICE_SESSIONS) {
+      const oldest = replayGuards.keys().next().value;
+      if (oldest) replayGuards.delete(oldest);
+    }
+    guard = new Gbp2ReplayGuard(0);
+    replayGuards.set(clientKey, guard);
+  }
+  return guard;
+}
 
 function getOrCreateSession(chipPath = "sairam/pragati-primary-64", mode: DeviceRoleMode = "primary-cloud-os"): GsicSplitDeviceSession {
   const key = `${chipPath}:${mode}`;
   let session = deviceSessions.get(key);
   if (!session) {
+    if (deviceSessions.size >= MAX_DEVICE_SESSIONS) {
+      const oldest = deviceSessions.keys().next().value;
+      if (oldest) deviceSessions.delete(oldest);
+    }
     session = new GsicSplitDeviceSession({ chipPath, mode });
     session.pairViaQr();
     deviceSessions.set(key, session);
@@ -55,7 +74,8 @@ export async function POST(req: NextRequest) {
   // Binary GBP-2 wire endpoint (ChaCha20-Poly1305 AEAD or HMAC-SHA256)
   if (contentType.includes("application/octet-stream")) {
     const raw = new Uint8Array(await req.arrayBuffer());
-    const guard = new Gbp2ReplayGuard(0);
+    const clientKey = req.headers.get("x-gsic-device-id")?.trim() || "default";
+    const guard = getOrCreateReplayGuard(clientKey);
     const decoded = decodeGbp2Binary(raw, GBP2_DEFAULT_KEY, guard);
     if (!decoded.ok) {
       return NextResponse.json(
@@ -78,7 +98,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  const body = (await req.json()) as {
+  let body: {
     action: "pair" | "frame" | "virtio-input" | "manas-sensor" | "set-online";
     chipPath?: string;
     mode?: DeviceRoleMode;
@@ -87,6 +107,11 @@ export async function POST(req: NextRequest) {
     sensorPacket?: DeviceSensorPacket;
     online?: boolean;
   };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "invalid JSON body" }, { status: 400 });
+  }
 
   const session = getOrCreateSession(
     body.chipPath ?? "sairam/pragati-primary-64",

@@ -4,7 +4,7 @@ version = "2.5.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "GSIC-21 Production Cloud-Chip Runtime Daemon — Axum + Cranelift JIT + wgpu/CUDA + Postgres/SQLite-WAL + S3/R2 + GSP-2 Binary WS/QUIC"
-authors = ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "Z.AI"]
+authors = ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "gsic.tsc"]
 
 [[bin]]
 name = "gsic-cloud-node"

@@ -9,7 +9,7 @@
  *  two-core in-order part or a microcontroller. The answers are identical;
  *  the ticks and the nanojoules are not — and that is the whole point.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

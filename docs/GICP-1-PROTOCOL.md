@@ -3,7 +3,7 @@
 **Iteration 7 "CLUSTER" · GNet (Language #4) · the Virtual Backplane**
 
 *Project*: GSIC-21 — Global System of Integrated Circuits, 21st century
-*Authors*: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+*Authors*: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 *License*: Apache-2.0 (open source, free for all humanity)
 *Status*: Shipped — implementation: `src/lib/gsic/gnet.ts` + `src/lib/gsic/cluster.ts`,
 verified by `scripts/test-cluster.ts` (119 checks)

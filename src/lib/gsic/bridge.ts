@@ -3,7 +3,7 @@
  *  GSIC-21 · BRIDGE — the Physical Bridge core (Iteration 6 "BRIDGE")
  * ============================================================================
  *  Project : GSIC-21 — Global System of Integrated Circuits, 21st Century
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  *
  *  THE MOMENT THE VIRTUAL TOUCHES THE REAL.
@@ -1837,7 +1837,7 @@ export interface GbjExport {
 
 export const GSIC_AUTHORS = [
   "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-  "Z.AI",
+  "gsic.tsc",
 ];
 
 /** Serialize the bridge run — the durable, shareable record of a physical session. */

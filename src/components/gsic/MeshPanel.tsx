@@ -48,7 +48,7 @@ export function MeshPanel() {
           <div className="flex items-center gap-2">
             <Network className="h-4 w-4 text-indigo-400" />
             <span className="font-bold tracking-wider text-indigo-300">
-              ITERATION 24 · MESH — P2P BROWSER SUPERCOMPUTER &amp; BYZANTINE QUORUM
+              MESH — P2P BROWSER SUPERCOMPUTER &amp; BYZANTINE QUORUM
             </span>
           </div>
           <div className="flex items-center gap-2">

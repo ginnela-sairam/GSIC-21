@@ -42,7 +42,7 @@ export const SEED_GENOME: GsrBundle = {
           "tool": "GSIC-21 FABRIC 1.0",
           "authors": [
             "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-            "Z.AI"
+            "gsic.tsc"
           ],
           "license": "Apache-2.0",
           "created": "2026-11-01T00:00:00.000Z"
@@ -221,7 +221,7 @@ export const SEED_GENOME: GsrBundle = {
       "forkDepth": 0,
       "stars": [
         "sairam",
-        "z.ai"
+        "gsic.tsc"
       ],
       "signature": null,
       "payload": {
@@ -230,7 +230,7 @@ export const SEED_GENOME: GsrBundle = {
           "tool": "GSIC-21 FABRIC 1.0",
           "authors": [
             "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-            "Z.AI"
+            "gsic.tsc"
           ],
           "license": "Apache-2.0",
           "created": "2026-11-01T00:00:00.000Z"
@@ -451,7 +451,7 @@ export const SEED_GENOME: GsrBundle = {
       "forkDepth": 0,
       "stars": [
         "sairam",
-        "z.ai"
+        "gsic.tsc"
       ],
       "signature": {
         "identity": "foundry-alpha",
@@ -465,7 +465,7 @@ export const SEED_GENOME: GsrBundle = {
           "tool": "GSIC-21 FABRIC 1.0",
           "authors": [
             "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-            "Z.AI"
+            "gsic.tsc"
           ],
           "license": "Apache-2.0",
           "created": "2026-11-01T00:00:00.000Z"
@@ -686,7 +686,7 @@ export const SEED_GENOME: GsrBundle = {
           "tool": "GSIC-21 BOARD 1.0",
           "authors": [
             "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-            "Z.AI"
+            "gsic.tsc"
           ],
           "license": "Apache-2.0",
           "created": "2026-11-04T08:36:49.829Z"
@@ -794,7 +794,7 @@ export const SEED_GENOME: GsrBundle = {
           "tool": "GSIC-21 BOARD 1.0",
           "authors": [
             "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-            "Z.AI"
+            "gsic.tsc"
           ],
           "license": "Apache-2.0",
           "created": "2026-11-04T08:36:49.842Z"
@@ -887,7 +887,7 @@ export const SEED_GENOME: GsrBundle = {
           "tool": "GSIC-21 BOARD 1.0",
           "authors": [
             "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-            "Z.AI"
+            "gsic.tsc"
           ],
           "license": "Apache-2.0",
           "created": "2026-11-04T08:36:49.846Z"
@@ -1276,7 +1276,7 @@ export const SEED_GENOME: GsrBundle = {
       "forkDepth": 0,
       "stars": [
         "sairam",
-        "z.ai"
+        "gsic.tsc"
       ],
       "signature": null,
       "payload": {
@@ -1690,7 +1690,7 @@ export const SEED_GENOME: GsrBundle = {
           "tool": "GSIC-21 FABRIC 1.0",
           "authors": [
             "Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)",
-            "Z.AI"
+            "gsic.tsc"
           ],
           "license": "Apache-2.0",
           "created": "2026-12-05T17:27:53.155Z"

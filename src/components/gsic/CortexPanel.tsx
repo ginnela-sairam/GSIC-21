@@ -37,7 +37,7 @@ export function CortexPanel() {
           <div className="flex items-center gap-2">
             <BrainCircuit className="h-4 w-4 text-fuchsia-400" />
             <span className="font-bold tracking-wider text-fuchsia-300">
-              ITERATION 25 · CORTEX — BIT-EXACT INTEGER TRANSFORMER &amp; EDGE LLM COMPILER
+              CORTEX — BIT-EXACT INTEGER TRANSFORMER &amp; EDGE LLM COMPILER
             </span>
           </div>
           <div className="flex items-center gap-2">

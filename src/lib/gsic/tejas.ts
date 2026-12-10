@@ -3,7 +3,7 @@
  *  GSIC-21 · TEJAS-1 — THE POST-GPU COMPUTE FABRIC (Iteration 5 "TEJAS")
  * ============================================================================
  *  Project : GSIC-21 — Global System of Integrated Circuits, 21st Century
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  *
  *  WHY THE GPU GETS ITS END CARD

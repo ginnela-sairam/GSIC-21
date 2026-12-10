@@ -4,7 +4,7 @@ version = "2.4.0"
 edition = "2021"
 description = "GSIC-21 Iteration 24 ('THE HYPER-FABRIC') — Zero-Unsafe Rust RV64GC-X / AISC-1 Core, Cranelift JIT Backend, WebAssembly Worker Target, wgpu (Vulkan/Metal/DX12/WebGPU) TEJAS-X & MANAS-X Offload, ONNX/GGUF/SafeTensors Importer, and Elastic Multi-Node OMKAR-X Datacenter Fabric."
 license = "Apache-2.0"
-authors = ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "Z.AI"]
+authors = ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "gsic.tsc"]
 
 [lib]
 name = "gsic_engine"

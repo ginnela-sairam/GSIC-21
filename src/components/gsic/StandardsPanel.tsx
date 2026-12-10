@@ -15,7 +15,7 @@
  *      deterministic ledger (Ed25519-signed ballots, hash-chained history)
  *    · THE CHARTER — the public deed of the gift
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

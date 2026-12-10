@@ -1,6 +1,6 @@
 # GTest — The GSIC Verification Language (Language #6)
 
-**Iteration 9 "VERIFY" · GSIC-21 · Apache-2.0 · Authors: Sairam Ginnela & Z.AI**
+**Iteration 9 "VERIFY" · GSIC-21 · Apache-2.0 · Authors: Sairam Ginnela**
 
 > Trustworthy silicon, community-grade cost. A test file is a program about a
 > program: it drives the world into the chip, runs it, and demands the machine

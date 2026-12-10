@@ -80,7 +80,7 @@ all humanity. Apache-2.0.
   IDENTITY IS CONTENT · THE PROOF IS THE PRODUCT.
   Forks are legal; betrayal is not.
 
-Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 EOF
 
 # 5 · zip it

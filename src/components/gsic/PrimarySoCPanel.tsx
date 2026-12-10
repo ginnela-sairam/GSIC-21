@@ -676,7 +676,7 @@ export function PrimarySoCPanel() {
         </div>
       )}
 
-      {/* Mode 5: Iteration 25 — Cloud-Chip OS (Multi-Tenant · GSP-2 Binary Stream · Share & Fork) */}
+      {/* Mode 5: Cloud-Chip OS (Multi-Tenant · GSP-2 Binary Stream · Share & Fork) */}
       {activeMode === "cloudos" && (() => {
         const loadReport = runCloudChipOsAcceptanceGate(100);
         const cloudMgr = getCloudChipOsManager();

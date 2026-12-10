@@ -12,7 +12,7 @@
  *    · EDUCATOR — classroom codes, GAC-1 course pack export/import with
  *      self-certification, and the gradebook (CSV export)
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

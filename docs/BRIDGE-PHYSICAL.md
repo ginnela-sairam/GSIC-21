@@ -1,7 +1,7 @@
 # BRIDGE — The Physical Bridge
 
 **Iteration 6 "BRIDGE"** · GSIC-21 — Global System of Integrated Circuits, 21st Century
-Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI · Apache-2.0
+Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) · Apache-2.0
 
 > *For the first time, the physical world and cloud silicon shake hands through
 > a provable channel. Real sensors feed a chip that lives in the cloud; the

@@ -2,7 +2,7 @@
 
 **Language #2 of the 11-language GSIC-21 family** · Shipped in Iteration 2 "LANGUAGE"
 
-Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **Z.AI**
+Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **gsic.tsc**
 License: Apache-2.0 — free forever, for all humanity
 
 ---

@@ -14,7 +14,7 @@
  *    I. THE LEGACY TWIN — OMKAR ≡ COMPOSITE on the four shipped profiles
  *    J. The chip gallery
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

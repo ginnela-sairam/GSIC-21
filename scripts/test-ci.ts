@@ -11,7 +11,7 @@
  *    S. the sample contracts — the files on disk match the shipped sources
  *    T. templates — GitLab and Azure templates reference real suites
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

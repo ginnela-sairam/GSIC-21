@@ -43,7 +43,7 @@
  *       does not lower (loops in non-curated bodies, aliasing memory
  *       read-after-write, division by non-literal, multi-emit bandwidth).
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */
@@ -77,7 +77,7 @@ export interface GoldenTrace {
 
 export const GSY_FORMAT = "GSY-1";
 export const SYNTH_TOOL = "GSIC-21 SYNTH 1.0";
-export const GSY_AUTHORS = ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "Z.AI"];
+export const GSY_AUTHORS = ["Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)", "gsic.tsc"];
 export const GSY_LICENSE = "Apache-2.0";
 
 /** Verilog generation format tag (stamped in every emitted file). */

@@ -14,7 +14,7 @@ load a program, run it, feed the world (pins, UART), read state hashes.
     c.run(session_id, max_instr=100000)
     print(c.snapshot(session_id))
 
-Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 License : Apache-2.0
 """
 

@@ -2,7 +2,7 @@
 
 **GSIC-21 · Iteration 5 "TEJAS" · The GPU End Card**
 
-Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **Z.AI**
+Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **gsic.tsc**
 License: Apache-2.0 — free for all humanity, forever.
 
 > *"We officially give the end card to the GPU."* — the founder's directive, Iteration 5.

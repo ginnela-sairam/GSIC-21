@@ -9,7 +9,7 @@
  *  sandboxed XINS with static reachability — and read the audit that never
  *  lies.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

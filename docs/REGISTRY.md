@@ -47,7 +47,7 @@ Same payload → same verdict, everywhere, forever (determinism is sacred).
       "tags": ["math", "accelerator"],
       "forkOf": null,                  // registry lineage (entry id)
       "forkDepth": 0,
-      "stars": ["sairam", "z.ai"],     // sorted unique identities
+      "stars": ["sairam", "gsic.tsc"],     // sorted unique identities
       "signature": {                   // real Ed25519 (or null)
         "identity": "foundry-alpha",
         "pubkey": "…", "sig": "…",

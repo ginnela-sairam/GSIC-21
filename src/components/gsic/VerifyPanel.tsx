@@ -8,7 +8,7 @@
  *  (built-in program, inline GASM, inline GScript), and read the honest
  *  results — per-expect verdicts, coverage, and the determinism proof.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

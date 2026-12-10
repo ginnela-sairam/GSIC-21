@@ -15,7 +15,7 @@
  *    J. world inputs — feed, pins, capped daemon honesty
  *    K. CI ergonomics — the report, exit semantics, resolveEvidence
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

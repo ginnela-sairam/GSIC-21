@@ -17,7 +17,7 @@
  *  generates every artifact and the exact commands. Deterministic emission:
  *  same chip in, same bytes out — the artifact IS the chip.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

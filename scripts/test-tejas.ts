@@ -10,7 +10,7 @@
  *    E. Composite systems — M3-class, M5-class, GSIC-ONE, MCU-class
  *    F. Profile format — validation, user JSON, round-trips
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

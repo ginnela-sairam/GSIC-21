@@ -1,6 +1,6 @@
 # GPower — The GSIC Energy Language (Language #7)
 
-**Iteration 10 "ENERGY" · GSIC-21 · Apache-2.0 · Authors: Sairam Ginnela & Z.AI**
+**Iteration 10 "ENERGY" · GSIC-21 · Apache-2.0 · Authors: Sairam Ginnela**
 
 > EREG becomes a first-class optimization target. GPower executes a subject
 > once, with a full instruction trace, and reports what the energy register

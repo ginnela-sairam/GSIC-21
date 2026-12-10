@@ -27,10 +27,46 @@ import {
   type FederatedRegistryBundle,
 } from "@/lib/gsic/registry";
 import type { GafArtifact } from "@/lib/gsic/fabric";
+import { readDurableJson, writeDurableJson } from "@/lib/gsic/durable-store";
+
+interface CommunitySocialMeta {
+  stars: Record<string, string[]>;
+  forks: Array<{
+    id: string;
+    sourceSlug: string;
+    forkSlug: string;
+    owner: string;
+    createdAt: string;
+  }>;
+}
+
+const SOCIAL_STORE_FILE = "registry-community.json";
 
 const globalForFederated = globalThis as unknown as {
   __gsicFederatedRegistryV2?: FederatedRegistryBundle;
+  __gsicSocialMeta?: CommunitySocialMeta;
 };
+
+function getSocialMeta(): CommunitySocialMeta {
+  if (!globalForFederated.__gsicSocialMeta) {
+    globalForFederated.__gsicSocialMeta = readDurableJson<CommunitySocialMeta>(
+      SOCIAL_STORE_FILE,
+      {
+        stars: {
+          "sairam/pragati-primary-64": ["sairam", "gsic.tsc"],
+          "gsic-foundation/manas-x-vision-npu": ["sairam"],
+        },
+        forks: [],
+      }
+    );
+  }
+  return globalForFederated.__gsicSocialMeta;
+}
+
+function saveSocialMeta(meta: CommunitySocialMeta): boolean {
+  globalForFederated.__gsicSocialMeta = meta;
+  return writeDurableJson(SOCIAL_STORE_FILE, meta);
+}
 
 function getLiveFederatedRegistry(): FederatedRegistryBundle {
   if (!globalForFederated.__gsicFederatedRegistryV2) {
@@ -41,6 +77,7 @@ function getLiveFederatedRegistry(): FederatedRegistryBundle {
 
 export async function GET(req: NextRequest) {
   const reg = getLiveFederatedRegistry();
+  const social = getSocialMeta();
   const url = new URL(req.url);
   const q = (url.searchParams.get("q") ?? "").trim().toLowerCase();
   const namespace = url.searchParams.get("namespace")?.trim().toLowerCase();
@@ -95,6 +132,7 @@ export async function GET(req: NextRequest) {
     totalSeeded: reg.listings.length,
     count: listings.length,
     listings,
+    community: social,
     transparencyLog: reg.transparencyLog,
     verification,
   });
@@ -103,9 +141,11 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as {
-      action?: "publish" | "reset";
+      action?: "publish" | "reset" | "star" | "fork";
       slug?: string;
       namespace?: string;
+      owner?: string;
+      newSlug?: string;
       version?: string;
       arch?: "RV64GC-X" | "AISC-1";
       role?: ChipDeploymentRole;
@@ -119,7 +159,82 @@ export async function POST(req: NextRequest) {
       token?: string;
     };
 
+    if (body.action === "star") {
+      const targetSlug = (body.slug ?? "").trim().slice(0, 80);
+      const actor = (body.owner ?? body.namespace ?? "sairam")
+        .trim()
+        .replace(/[^a-zA-Z0-9._-]/g, "")
+        .slice(0, 40) || "sairam";
+      if (!targetSlug) {
+        return NextResponse.json({ ok: false, error: "GR-E05: missing slug to star" }, { status: 400 });
+      }
+      const social = getSocialMeta();
+      const existing = new Set(social.stars[targetSlug] ?? []);
+      existing.add(actor);
+      social.stars[targetSlug] = Array.from(existing).sort();
+      const persisted = saveSocialMeta(social);
+      return NextResponse.json({
+        ok: true,
+        action: "star",
+        persisted,
+        slug: targetSlug,
+        stars: social.stars[targetSlug],
+      });
+    }
+
+    if (body.action === "fork") {
+      const sourceSlug = (body.slug ?? "").trim().slice(0, 80);
+      const owner = (body.owner ?? body.namespace ?? "sairam")
+        .trim()
+        .replace(/[^a-zA-Z0-9._-]/g, "")
+        .slice(0, 40) || "sairam";
+      const chipName = (body.newSlug ?? `${sourceSlug.split("/").pop() ?? "chip"}-fork`)
+        .trim()
+        .replace(/[^a-zA-Z0-9._-]/g, "")
+        .slice(0, 48);
+      if (!sourceSlug) {
+        return NextResponse.json({ ok: false, error: "GR-E05: missing source slug to fork" }, { status: 400 });
+      }
+      const forkSlug = `${owner}/${chipName}`;
+      const social = getSocialMeta();
+      const forkEntry = {
+        id: `fork-${Date.now().toString(36)}`,
+        sourceSlug,
+        forkSlug,
+        owner,
+        createdAt: new Date().toISOString(),
+      };
+      social.forks = [forkEntry, ...social.forks.slice(0, 49)];
+      const persisted = saveSocialMeta(social);
+      return NextResponse.json({
+        ok: true,
+        action: "fork",
+        persisted,
+        fork: forkEntry,
+        totalForks: social.forks.length,
+      });
+    }
+
     if (body.action === "reset") {
+      const authToken = (req.headers.get("authorization") ?? body.token ?? "").replace(/^Bearer\s+/i, "").trim();
+      const adminSecret = process.env.GSIC_ADMIN_TOKEN?.trim();
+      if (!adminSecret || authToken.length !== adminSecret.length) {
+        return NextResponse.json(
+          { ok: false, error: "GR-E11: unauthorized registry reset request" },
+          { status: 401 }
+        );
+      }
+      const { timingSafeEqual } = await import("node:crypto");
+      const allowedReset = timingSafeEqual(
+        Buffer.from(authToken, "utf8"),
+        Buffer.from(adminSecret, "utf8")
+      );
+      if (!allowedReset) {
+        return NextResponse.json(
+          { ok: false, error: "GR-E11: unauthorized registry reset request" },
+          { status: 401 }
+        );
+      }
       globalForFederated.__gsicFederatedRegistryV2 = seedFederatedRegistry();
       return NextResponse.json({
         ok: true,

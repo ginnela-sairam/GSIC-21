@@ -152,4 +152,4 @@ to prove the gate can say NO.
 | Foundry tab | SPEC (`src/components/gsic/SpecPanel.tsx`) |
 | CI templates | `ci/` + `.github/workflows/gsic.yml` |
 
-Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI · Apache-2.0
+Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) · Apache-2.0

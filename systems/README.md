@@ -2,7 +2,7 @@
 
 **GSIC-21 · Universal Chip Compatibility · format GSIC-SYSTEM-1**
 
-Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **Z.AI**
+Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **gsic.tsc**
 License: Apache-2.0.
 
 Like `chips/` (the Iteration-3 gallery of certified chip artifacts), `systems/`

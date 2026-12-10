@@ -27,7 +27,7 @@
  *               zeroes its locals, returns value in R0 via the epilogue.
  *      helpers  __gs_lib_* take R1 (and R2), return R1, preserve R2..R11.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

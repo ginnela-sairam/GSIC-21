@@ -10,7 +10,7 @@ The --json output shape is FROZEN (the cross-language twin contract):
     { "tool", "ok", "image": ["%08x"...], "entry", "state", "exit",
       "cycles", "ereg", "retired", "tx", "regs", "pinsOut" }
 
-Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 License : Apache-2.0
 """
 

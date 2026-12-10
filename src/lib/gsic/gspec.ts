@@ -56,7 +56,7 @@
  *
  *  Errors (frozen catalog GSC-E01..GSC-E16) — see GSC_ERRORS below.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

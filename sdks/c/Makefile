@@ -6,7 +6,7 @@
 #  make install   install headers, static/shared libs, pkg-config, and CLI
 #  make clean     remove build artifacts
 #
-#  Author : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+#  Author : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 #  License: Apache-2.0
 # ============================================================================
 

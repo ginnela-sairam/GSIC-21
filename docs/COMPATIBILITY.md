@@ -2,7 +2,7 @@
 
 **GSIC-21 · Iteration 5 "TEJAS" · The Compatibility Layer**
 
-Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **Z.AI**
+Authors: **Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)** & **gsic.tsc**
 License: Apache-2.0 — free for all humanity.
 
 > *"If a user wants to make and run an Apple M3 or M5 or any other chips or blocks —

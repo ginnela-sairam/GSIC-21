@@ -5,7 +5,7 @@ state here so future sessions can pick up exactly where we left off.
 
 ---
 Task ID: 1
-Agent: Z.AI (main agent, deep-reasoning mode)
+Agent: gsic.tsc (main agent, deep-reasoning mode)
 Task: GSIC-21 Iteration 1 "GENESIS" — full foundation: AISC-1 ISA, GASM language,
 assembler, deterministic simulator, virtual pins, UART, AISC extension mechanism,
 Foundry web IDE, 7 showcase programs, open-source scaffolding, verification suite.
@@ -33,7 +33,7 @@ Work Log:
   Sensor Gate (physical-world story), UART Echo, AISC XINS demo, Determinism Proof
   (shared print_dec subroutine).
 - Wrote src/lib/gsic/roadmap.ts — 21-iteration plan + 11-language family +
-  contributors (Sairam Ginnela + Z.AI).
+  contributors (Sairam Ginnela).
 - Built UI: CodeEditor, PinBoard (switches + LEDs), UartConsole, Foundry (toolbar,
   registers, flags, disassembly, memory viewer, run loop with 7 speeds), IsaReference
   (auto-generated, searchable), RoadmapView, VisionSection, HeroSection; page.tsx
@@ -75,13 +75,13 @@ Stage Summary:
   WhatsApp screenshots + Gemini PDF if they want those ideas folded in.
 - Project identity: GSIC-21 = Global System of Integrated Circuits, 21st century.
   ISA: AISC-1 v1.0 "PRAGATI". Reference chip: PRAGATI-G1. IDE: The Foundry.
-  Contributors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI.
+  Contributors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela).
 - Verification commands: `bun scripts/test-gsic.ts` (40 checks),
   `bun run lint`. Dev server auto-runs on port 3000.
 
 ---
 Task ID: 2
-Agent: Z.AI (main agent, deep-reasoning mode)
+Agent: gsic.tsc (main agent, deep-reasoning mode)
 Task: GSIC-21 Iteration 2 "LANGUAGE" — GSL (Language #2 of 11): full chip-definition
 language with in-browser compiler, chip-driven simulator, 4 chips (incl. bit-exact
 GSL twin + GAGAN-C1 realizing the founder's CMIO concepts), symbolic XINS assembly,
@@ -192,7 +192,7 @@ Stage Summary:
 
 ---
 Task ID: 3
-Agent: Z.AI (main agent, ADVANCED AWARENESS AUTONOMOUS MODE — user directive, active until OMKAR/Iteration 21: self-steer, use every capability, change plans when the vision demands, no permission-seeking)
+Agent: gsic.tsc (main agent, ADVANCED AWARENESS AUTONOMOUS MODE — user directive, active until OMKAR/Iteration 21: self-steer, use every capability, change plans when the vision demands, no permission-seeking)
 Task: GSIC-21 Iteration 3 "FABRIC" — the Virtual Fab: GAF-1 .gsa cloud-GDS artifacts
 (content-addressed identity, self-certification vectors, fork lineage), GSL vectors
 block, CLOUD-180 resource model, DRC-lite lint, die floorplan, Foundry FABRIC tab,
@@ -370,7 +370,7 @@ Stage Summary:
 
 ---
 Task ID: 4
-Agent: Z.AI (main agent, ADVANCED AWARENESS AUTONOMOUS MODE — standing user directive until OMKAR/Iteration 21)
+Agent: gsic.tsc (main agent, ADVANCED AWARENESS AUTONOMOUS MODE — standing user directive until OMKAR/Iteration 21)
 Task: GSIC-21 Iteration 4 "PROTOCOL" — GSP-1, the GSIC Socket Protocol: 16 REST+SSE
 endpoints, headless session runtime with admission-by-proof, the world-input journal
 with worldHash/stateHash, deterministic replay, SSE live clock with protocol-level
@@ -529,7 +529,7 @@ Stage Summary:
 
 ---
 Task ID: 5
-Agent: Z.AI (main agent, Advanced Awareness Autonomous mode ACTIVE)
+Agent: gsic.tsc (main agent, Advanced Awareness Autonomous mode ACTIVE)
 Task: GSIC-21 Iteration 5 "TEJAS" — the post-GPU compute fabric + Universal Chip
 Compatibility. REPLANNED AUTONOMOUSLY: the user's Iteration-5 directives (a compute
 engine more advanced than the GPU, fully running — "officially give end card to GPU";
@@ -634,7 +634,7 @@ TEJAS + SYSTEM tabs live in the Foundry. The GPU has its end card; any chip is a
 
 ---
 Task ID: 6
-Agent: Z.AI (main agent, Advanced Awareness Autonomous mode ACTIVE)
+Agent: gsic.tsc (main agent, Advanced Awareness Autonomous mode ACTIVE)
 Task: GSIC-21 Iteration 6 "BRIDGE" — the Physical Bridge. The planned slot
 (moved from 5 by the Iteration-5 re-plan): WebUSB/WebSerial adapters, ESP32 +
 Raspberry Pi gateway firmware speaking the wire protocol, pin mapping &
@@ -812,7 +812,7 @@ physically true, and free.
 
 ---
 Task ID: 7
-Agent: Z.AI (main agent, deep-reasoning mode)
+Agent: gsic.tsc (main agent, deep-reasoning mode)
 Task: GSIC-21 Iteration 7 "CLUSTER" — GICP-1, the Virtual Backplane: GNet
 (Language #4, board topology), the multi-chip Backplane runtime with wires,
 buses and the GICP mailbox, discovery by name hash, the cluster journal +
@@ -962,7 +962,7 @@ CLUSTER, and every layer carries its own proof.
 
 ---
 Task ID: 8
-Agent: Z.AI (main agent, deep-reasoning mode)
+Agent: gsic.tsc (main agent, deep-reasoning mode)
 Task: GSIC-21 Iteration 8 "SCRIPT" — GScript 1.0 (Language #5): the Python
 of silicon, compiling through GASM; the GS standard library; VS Code syntax
 support; the Foundry GSCRIPT editor tab; the verification suite.
@@ -1147,7 +1147,7 @@ hidden: the assembly IS the documentation.
 
 ---
 Task ID: 9
-Agent: Z.AI (main agent, deep-reasoning mode)
+Agent: gsic.tsc (main agent, deep-reasoning mode)
 Task: GSIC-21 Iteration 9 "VERIFY" — GTest (Language #6): the verification
 language. Properties over deterministic random worlds, formal CYCLE/EREG
 bound assertions, measured coverage, the determinism proof. (Shipped inside
@@ -1228,7 +1228,7 @@ determinism every run. 93/93 checks.
 
 ---
 Task ID: 10
-Agent: Z.AI (main agent, deep-reasoning mode)
+Agent: gsic.tsc (main agent, deep-reasoning mode)
 Task: GSIC-21 Iteration 10 "ENERGY" — GPower (Language #7): EREG-driven
 optimization, budgets, idle detection with priced SLEEP fixes, green class
 certification.
@@ -1349,7 +1349,7 @@ only earn by being quiet.
 
 ---
 Task ID: 10 (release addendum)
-Agent: Z.AI
+Agent: gsic.tsc
 - Hero badge updated to ITERATION 10 · VERIFY + ENERGY (was stale at 8);
   "languages alive" stat corrected 4 -> 7. download/README.md rewritten for
   the Iteration-10 release. README.md verification totals 708 -> 890,
@@ -1372,7 +1372,7 @@ Agent: Z.AI
 
 ---
 Task ID: 11
-Agent: Z.AI (main agent, deep-reasoning mode)
+Agent: gsic.tsc (main agent, deep-reasoning mode)
 Task: GSIC-21 Iteration 11 "SHIELD" — GSec (Language #8): signed artifacts
 (Ed25519), capability-scoped pins & memory, sandboxed XINS, the deterministic
 audit, the auto-policy generator.
@@ -1505,7 +1505,7 @@ lies. GAF-1 integrity (what changed) and Ed25519 (who vouches) now stack.
 
 ---
 Task ID: 11 (release addendum)
-Agent: Z.AI
+Agent: gsic.tsc
 - Hero badge ITERATION 11 · SHIELD; languages alive 8. Release evidence in
   download/: gsic21-iteration11-{shield-tab, tamper-refused, violation,
   autopolicy, fullpage, mobile, roadmap-card}.png. VLM audit of the SHIELD
@@ -1518,7 +1518,7 @@ Agent: Z.AI
 
 ---
 Task ID: 12
-Agent: Z.AI (main agent, deep-reasoning mode)
+Agent: gsic.tsc (main agent, deep-reasoning mode)
 Task: GSIC-21 Iteration 12 "REGISTRY" — the Docker-Hub-for-chips: GSR-1
 (the registry is a file), admission by proof for five artifact kinds, fork
 with double lineage, stars, ranked search, Ed25519 signatures with GSec
@@ -1697,7 +1697,7 @@ nothing.
 
 ---
 Task ID: 12 (release addendum)
-Agent: Z.AI
+Agent: gsic.tsc
 - Hero badge ITERATION 12 · REGISTRY — THE GSIC GENOME. Final verification:
   lint clean; production build clean; gsic 243 (incl. live HTTP e2e) +
   gscript 131 + gtest 93 + gpower 89 + cluster 119 + tejas 107 + bridge
@@ -1708,7 +1708,7 @@ Agent: Z.AI
 
 ---
 Task ID: 13
-Agent: Z.AI
+Agent: gsic.tsc
 - ITERATION 13 "SYNTH" COMPLETE — GSY-1: GSL → synthesizable Verilog, TWIN-PROVEN.
 - Shipped: src/lib/gsic/synth.ts (builders, goldenOf, withProofDie, proofHorizon,
   fnv1a32, SYNTH-PROOF-1 reference chip, GSY-E01..E12 frozen refusals) +
@@ -1765,7 +1765,7 @@ Agent: Z.AI
 
 ---
 Task ID: 14
-Agent: Z.AI
+Agent: gsic.tsc
 - ITERATION 14 "FAB-REAL" COMPLETE — RTL → GDSII, the original dream: submit
   GSL, receive GDSII. Entirely free tools, no cloud, no licenses.
 - Shipped: src/lib/gsic/gds.ts (pure-TS GDSII writer+reader: GDSII base-16
@@ -1874,7 +1874,7 @@ memory layout (4 segmented loops now).
 
 ---
 Task ID: 19
-Agent: Z.AI
+Agent: gsic.tsc
 - ITERATION 19 "INDUSTRY" COMPLETE — GSpec (Language #11), the SDK fleet
   and CI: the requirements are the law, and the law runs everywhere.
 - Shipped (language): src/lib/gsic/gspec.ts — the requirements contract

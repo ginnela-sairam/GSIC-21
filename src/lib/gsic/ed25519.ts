@@ -4,7 +4,7 @@
  * ============================================================================
  *  Backed by audited constant-time @noble/curves/ed25519 and @noble/hashes/sha2.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0
  * ============================================================================
  */

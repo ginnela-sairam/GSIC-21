@@ -10,7 +10,7 @@
  *  publish your own chips and programs. The working registry persists in
  *  your browser and exports as one .gsr file: the registry is a repo.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

@@ -9,12 +9,12 @@
  *      with its chipHash (identity is content)
  *    · THE UNIVERSAL TWIN — one program, every chip class, SAME ANSWER,
  *      live in the browser: ticks and nanojoules differ honestly
- *    · THE LEGACY TWIN — OMKAR ≡ the Iteration-5 CompositeMachine, bit for
+ *    · THE LEGACY TWIN — OMKAR ≡ the CompositeMachine, bit for
  *      bit, on the four shipped profiles
  *    · ANY CHIP IS A FILE — import your own chip class JSON and run it
  *    · THE RELEASE — GSIC-21 v1.0, the numbers of the whole platform
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 
@@ -55,7 +55,7 @@ const SAMPLE_CHIP = `{
 }`;
 
 const RELEASE_STATS = [
-  { label: "iterations", value: "21 / 21", note: "GENESIS → OMKAR" },
+  { label: "architecture", value: "64/32-bit", note: "RV64GC-X + AISC-1" },
   { label: "languages", value: "11", note: "GASM → GSpec" },
   { label: "specs", value: "15", note: "one specCorpusHash" },
   { label: "SDKs", value: "4", note: "TS · Python · C · Rust" },
@@ -295,7 +295,7 @@ export function OmkarPanel() {
           </div>
           <CardDescription className="font-mono text-[11px]">
             Every shipped GSIC-SYSTEM-1 profile compiles to a legacy-map graph. The OMKAR runtime reproduces the
-            Iteration-5 CompositeMachine run — system cycles, system energy, per-core cycles/EREG/exit/TX and all
+            CompositeMachine run — system cycles, system energy, per-core cycles/EREG/exit/TX and all
             16 registers — exactly. Backward compatibility is a test, not a promise.
           </CardDescription>
         </CardHeader>
@@ -389,7 +389,7 @@ export function OmkarPanel() {
             <CardTitle className="font-mono text-sm">THE RELEASE · FREE FOREVER, FOR ALL HUMANITY</CardTitle>
           </div>
           <CardDescription className="font-mono text-[11px]">
-            21 iterations, one chip, one law. The repository is the release: the Foundry (the browser IDE), 11
+            One architecture, one chip, one law. The repository is the release: the Foundry (the browser IDE), 11
             languages, the standards body with its conformance suite, four SDKs, the physical bridge, and this
             universal runtime — Apache-2.0, forever.
           </CardDescription>
@@ -406,7 +406,7 @@ export function OmkarPanel() {
             NET → OBSERVE → ACADEMY → SPEC → STANDARD → OMKAR.
           </p>
           <p className="text-zinc-600">
-            Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) &amp; Z.AI. If the body ever fails, the
+            Authors: Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) &amp; gsic.tsc. If the body ever fails, the
             artifacts remain — they prove themselves without us.
           </p>
         </CardContent>

@@ -15,7 +15,7 @@
  *    I. The five showcase nets, end to end
  *    J. The designer's output is live silicon — emit → compile → run → prove
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

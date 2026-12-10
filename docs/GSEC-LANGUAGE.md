@@ -17,7 +17,7 @@ GSIC-21 language could:
    reachability analysis and declared budgets.
 
 ```
-Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 License : Apache-2.0 (open source, free for all humanity)
 Status  : GSec 1.0 — shipped in Iteration 11
 ```

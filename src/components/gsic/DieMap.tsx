@@ -10,7 +10,7 @@
  *  of cloud silicon. Same artifact → same picture, forever.
  *
  *  Iteration 3 "FABRIC". Authors: Ginnela Someswara Sai Ram Prasad
- *  (Sairam Ginnela) & Z.AI. License: Apache-2.0.
+ *  (Sairam Ginnela). License: Apache-2.0.
  * ============================================================================
  */
 

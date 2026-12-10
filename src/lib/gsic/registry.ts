@@ -35,7 +35,7 @@
  *     integrity (what changed) and Ed25519 (who vouches) now stack at
  *     registry scale.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (free for all humanity)
  * ============================================================================
  */

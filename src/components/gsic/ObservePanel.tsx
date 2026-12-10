@@ -13,7 +13,7 @@
  *      over the trace: the LIVE==PAST proof, shown live
  *    · VERIFY — the trace artifact re-verified by golden-machine replay
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

@@ -7,7 +7,7 @@
  *  the fresh silicon, and the expectation is derived by hand — the battery
  *  (scripts/test-academy.ts) proves the engine agrees, every time.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 (Open source, free for all humanity)
  * ============================================================================
  */

@@ -13,7 +13,7 @@
  *    · THE PROOF     — the NET Twin Proof (LOCAL == REPLAY), GSN-1 session
  *                      export and verification — the run, notarized
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 

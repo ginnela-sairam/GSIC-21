@@ -24,7 +24,7 @@ plus the PRAGATI-G1 built-in extension pack (CRC8 / SENS / PACK).
 Chips with GSL-defined extensions run server-side over GSP-1
 (gsic21.gsp.GspClient) or in the Foundry — the SDK drives them there.
 
-Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
 License : Apache-2.0 (Open source, free for all humanity)
 """
 

@@ -10,7 +10,7 @@
  *    · no lab's starter passes all criteria (every lab asks for real work)
  *    · readings teach the concept; the lab makes the student prove it
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  *  License : Apache-2.0 + CC BY-SA 4.0 (course text)
  * ============================================================================
  */

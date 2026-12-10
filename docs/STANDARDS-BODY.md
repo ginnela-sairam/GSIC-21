@@ -138,7 +138,7 @@ is not.
 | Member | Role | Key |
 |---|---|---|
 | SAIRAM — Ginnela Someswara Sai Ram Prasad | CHAIR (the gavel) | `256502ee…` |
-| ZAI — Z.AI | BOARD | `b94d7dfa…` |
+| gsic — gsic.tsc | BOARD | `b94d7dfa…` |
 
 In the **reference world** the founding keys derive from canonical seeds so
 the founding ledger is reproducible. A production deployment MUST hold its

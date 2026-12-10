@@ -10,7 +10,7 @@
  *  back · then prove it: the Physical Twin Proof replays the world's journal
  *  bit-exactly.
  *
- *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela) & Z.AI
+ *  Authors : Ginnela Someswara Sai Ram Prasad (Sairam Ginnela)
  * ============================================================================
  */
 
