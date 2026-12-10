@@ -13,9 +13,12 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const DATA_DIR = resolve(process.cwd(), ".gsic-data");
+const DATA_DIR = process.env.VERCEL
+  ? join(tmpdir(), "gsic-data")
+  : resolve(process.cwd(), ".gsic-data");
 
 export function readDurableJson<T>(filename: string, fallback: T): T {
   try {

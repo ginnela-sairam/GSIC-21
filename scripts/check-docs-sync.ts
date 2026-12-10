@@ -191,6 +191,14 @@ assertSync(
   !sdksReadme.includes("Iteration 19") && !firmwareReadme.includes("Iteration 6")
 );
 
+const rootVercel = JSON.parse(readFileSync(join(REPO_ROOT, "vercel.json"), "utf8")) as { regions?: string[] };
+const studioVercel = JSON.parse(readFileSync(join(REPO_ROOT, "apps/studio/vercel.json"), "utf8")) as { regions?: string[] };
+assertSync(
+  "vercel.json and apps/studio/vercel.json are Vercel Hobby-plan compatible (no multi-region restriction)",
+  (!Array.isArray(rootVercel.regions) || rootVercel.regions.length <= 1) &&
+    (!Array.isArray(studioVercel.regions) || studioVercel.regions.length <= 1)
+);
+
 // 5. PAPER-GSIC21.md & GLOBAL-LAUNCH-KIT.md synchronization
 assertSync(
   "docs/PAPER-GSIC21.md matches live counts and reproducible benchmarks (Sv39, tt_um_gsic21, [57, 64, 89, 100], 22 specs)",

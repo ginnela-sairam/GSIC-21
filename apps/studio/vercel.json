@@ -2,7 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "framework": "nextjs",
-  "regions": ["iad1", "sfo1", "sin1", "fra1"],
   "buildCommand": "npm --prefix ../.. run build",
   "outputDirectory": "../../.next",
   "headers": [
